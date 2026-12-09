@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" fill="none">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="800" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="aluFrame" x1="160" y1="70" x2="640" y2="570" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="45%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="mirrorGlass" x1="330" y1="100" x2="470" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="50%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="panelTint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="660" rx="28" fill="url(#bgWall)"/>
+  <!-- Aksen geometris lembut -->
+  <circle cx="650" cy="120" r="110" fill="#0077D9" fill-opacity="0.08"/>
+  <rect x="75" y="455" width="140" height="140" rx="24" fill="#0A3D82" fill-opacity="0.06"/>
+  <!-- Lantai studio -->
+  <path d="M0 540H800V660H0V540Z" fill="#E2E8F0" fill-opacity="0.5"/>
+  <ellipse cx="400" cy="578" rx="255" ry="22" fill="#0A3D82" fill-opacity="0.12"/>
+
+  <!-- Roda / kaki lemari -->
+  <rect x="200" y="556" width="24" height="22" rx="6" fill="#334155"/>
+  <circle cx="212" cy="574" r="7" fill="#0F172A"/>
+  <rect x="388" y="556" width="24" height="22" rx="6" fill="#334155"/>
+  <circle cx="400" cy="574" r="7" fill="#0F172A"/>
+  <rect x="576" y="556" width="24" height="22" rx="6" fill="#334155"/>
+  <circle cx="588" cy="574" r="7" fill="#0F172A"/>
+
+  <!-- Rangka utama lemari 3 pintu -->
+  <rect x="175" y="72" width="450" height="486" rx="10" fill="url(#aluFrame)" stroke="#64748B" stroke-width="5"/>
+  <rect x="184" y="81" width="432" height="468" rx="6" fill="#CBD5E1"/>
+
+  <!-- Pintu Kiri (ACP putih + kaca es atas) -->
+  <rect x="192" y="90" width="134" height="368" rx="4" fill="url(#panelTint)" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="202" y="102" width="114" height="105" rx="3" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+  <line x1="218" y1="122" x2="255" y2="160" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <rect x="202" y="217" width="114" height="231" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Laci bawah kiri -->
+  <rect x="192" y="466" width="134" height="74" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="242" y="497" width="34" height="8" rx="4" fill="#0A3D82"/>
+
+  <!-- Pintu Tengah (Cermin penuh / Kaca hias modern) -->
+  <rect x="333" y="90" width="134" height="450" rx="4" fill="url(#mirrorGlass)" stroke="#64748B" stroke-width="3"/>
+  <line x1="355" y1="145" x2="438" y2="228" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+  <line x1="355" y1="180" x2="412" y2="237" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <line x1="378" y1="360" x2="448" y2="430" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Pintu Kanan (ACP Putih + lis biru navy) -->
+  <rect x="474" y="90" width="134" height="368" rx="4" fill="url(#panelTint)" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="484" y="102" width="114" height="105" rx="3" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/>
+  <line x1="500" y1="122" x2="537" y2="160" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <rect x="484" y="217" width="114" height="231" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Laci bawah kanan -->
+  <rect x="474" y="466" width="134" height="74" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="524" y="497" width="34" height="8" rx="4" fill="#0A3D82"/>
+
+  <!-- Gagang & Kunci Alumunium -->
+  <rect x="311" y="255" width="7" height="58" rx="3.5" fill="#0A3D82"/>
+  <rect x="342" y="255" width="7" height="58" rx="3.5" fill="#0A3D82"/>
+  <rect x="483" y="255" width="7" height="58" rx="3.5" fill="#0A3D82"/>
+  <circle cx="305" cy="284" r="4" fill="#F97316"/>
+  <circle cx="496" cy="284" r="4" fill="#F97316"/>
+
+  <!-- Garis dimensi tipis -->
+  <line x1="175" y1="42" x2="625" y2="42" stroke="#0077D9" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="344" y="26" width="112" height="30" rx="15" fill="#0A3D82"/>
+  <text x="400" y="46" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BISA CUSTOM</text>
+</svg>

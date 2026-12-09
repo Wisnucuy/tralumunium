@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F8FAFC"/>
+  <rect y="500" width="800" height="100" fill="#E2E8F0" fill-opacity="0.55"/>
+  <ellipse cx="400" cy="534" rx="250" ry="18" fill="#0A3D82" fill-opacity="0.1"/>
+  <!-- Meja kompor keramik + kabinet bawah -->
+  <rect x="160" y="245" width="480" height="270" rx="8" fill="#CBD5E1" stroke="#475569" stroke-width="4"/>
+  <!-- Top keramik meja -->
+  <rect x="154" y="232" width="492" height="24" rx="4" fill="#FFFFFF" stroke="#0A3D82" stroke-width="3"/>
+  <!-- Ilustrasi tungku kompor di atas -->
+  <rect x="240" y="206" width="210" height="26" rx="5" fill="#1E293B"/>
+  <circle cx="290" cy="204" r="14" stroke="#475569" stroke-width="4" fill="#0F172A"/>
+  <circle cx="400" cy="204" r="14" stroke="#475569" stroke-width="4" fill="#0F172A"/>
+  <!-- Sisi meja keramik kanan (area racik) -->
+  <rect x="475" y="220" width="140" height="12" rx="3" fill="#E2E8F0"/>
+  <!-- 3 Pintu bawah (tempat tabung gas & peralatan) -->
+  <rect x="174" y="268" width="144" height="232" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="328" y="268" width="144" height="232" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="482" y="268" width="144" height="232" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+  <!-- Kisi udara pintu tabung gas -->
+  <line x1="505" y1="310" x2="603" y2="310" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="505" y1="326" x2="603" y2="326" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="505" y1="342" x2="603" y2="342" stroke="#94A3B8" stroke-width="3"/>
+  <!-- Handle -->
+  <rect x="298" y="348" width="6" height="44" rx="3" fill="#0A3D82"/>
+  <rect x="342" y="348" width="6" height="44" rx="3" fill="#0A3D82"/>
+  <rect x="496" y="348" width="6" height="44" rx="3" fill="#0A3D82"/>
+</svg>

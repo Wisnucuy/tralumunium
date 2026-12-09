@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F8FAFC"/>
+  <rect width="1200" height="14" fill="#0A3D82"/>
+  <rect y="616" width="1200" height="14" fill="#F97316"/>
+  <circle cx="1030" cy="140" r="210" fill="#0077D9" fill-opacity="0.08"/>
+  <circle cx="1070" cy="490" r="160" fill="#F97316" fill-opacity="0.08"/>
+  <rect x="88" y="96" width="84" height="84" rx="18" fill="#0A3D82"/>
+  <path d="M107 121H131V128H122.5V155H115.5V128H107V121Z" fill="#FFFFFF"/>
+  <path d="M133 121H145.5C151.2 121 154.5 124.2 154.5 129.4C154.5 133.4 152.3 136 148.8 137.2L155 155H147.8L142.3 138.3H139.5V155H133V121ZM139.5 127V132.8H144.8C146.9 132.8 148 131.6 148 129.9C148 128.2 146.9 127 144.8 127H139.5Z" fill="#FFFFFF"/>
+  <rect x="107" y="160" width="48" height="4.5" rx="2.25" fill="#F97316"/>
+  <text x="196" y="135" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0A3D82">TR ALUMUNIUM</text>
+  <text x="196" y="168" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#0077D9">SK 11 Harapan Makmur, Rantau Rasau</text>
+  <text x="88" y="278" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="#0F172A">Spesialis Lemari &amp; Furnitur</text>
+  <text x="88" y="344" font-family="Arial, sans-serif" font-size="52" font-weight="800" fill="#0A3D82">Alumunium Rapi &amp; Custom</text>
+  <text x="88" y="410" font-family="Arial, sans-serif" font-size="25" font-weight="500" fill="#475569">Lemari Pakaian • Lemari Hias • Rak Piring • Meja Dapur • Set Dapur</text>
+  <rect x="88" y="468" width="335" height="64" rx="14" fill="#F97316"/>
+  <text x="122" y="509" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Konsultasi WA: 0822 8071 1352</text>
+  <!-- Ilustrasi lemari di sisi kanan -->
+  <rect x="780" y="130" width="310" height="390" rx="12" fill="#FFFFFF" stroke="#0A3D82" stroke-width="6"/>
+  <rect x="796" y="146" width="90" height="340" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="892" y="146" width="90" height="340" rx="4" fill="#DBEAFE" stroke="#60A5FA" stroke-width="3"/>
+  <rect x="988" y="146" width="86" height="340" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+  <line x1="910" y1="185" x2="965" y2="240" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <line x1="910" y1="215" x2="945" y2="250" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <rect x="874" y="295" width="6" height="44" rx="3" fill="#0A3D82"/>
+  <rect x="970" y="295" width="6" height="44" rx="3" fill="#0A3D82"/>
+  <rect x="998" y="295" width="6" height="44" rx="3" fill="#0A3D82"/>
+  <rect x="802" y="520" width="18" height="18" rx="4" fill="#334155"/>
+  <rect x="1050" y="520" width="18" height="18" rx="4" fill="#334155"/>
+</svg>

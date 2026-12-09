@@ -1,7 +1,26 @@
-import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import heroLemariImg from '../assets/hero-lemari-unggulan.svg';
+import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+} from 'lucide-react';
+import { products } from '../data/products';
+import { siteConfig } from '../data/siteConfig';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
+import type { Product } from '../types';
 import { StarRatingDisplay, WhatsAppIcon } from './BrandIcons';
+
+const HERO_SAMPLE_IDS = [
+  'lemari-pakaian-1-pintu-meja-rias',
+  'lemari-hias-6-pintu-list-emas',
+  'rak-piring-3-pintu-keramik-marmer',
+  'meja-dapur-wastafel-marmer',
+  'lemari-set-dapur-menara-marmer',
+] as const;
+
+const AUTO_SLIDE_INTERVAL_MS = 4000;
 
 interface HeroProps {
   averageRating: number;
@@ -11,6 +30,58 @@ interface HeroProps {
 
 export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps) {
   const consultationUrl = buildGeneralConsultationWhatsAppUrl();
+
+  const heroSamples = useMemo(() => {
+    const picked = HERO_SAMPLE_IDS.map((id) => products.find((item) => item.id === id)).filter(
+      (item): item is Product => Boolean(item),
+    );
+    return picked.length > 0 ? picked : products.slice(0, 5);
+  }, []);
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const totalSlides = heroSamples.length;
+  const safeSlideIndex = activeSlide < totalSlides ? activeSlide : 0;
+  const activeSample = heroSamples[safeSlideIndex];
+
+  useEffect(() => {
+    if (isPaused || totalSlides <= 1) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % totalSlides);
+    }, AUTO_SLIDE_INTERVAL_MS);
+
+    return () => window.clearInterval(intervalId);
+  }, [isPaused, totalSlides]);
+
+  const goToPrev = () => {
+    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const goToNext = () => {
+    setActiveSlide((prev) => (prev + 1) % totalSlides);
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartXRef.current = event.touches[0].clientX;
+    setIsPaused(true);
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current !== null) {
+      const endX = event.changedTouches[0].clientX;
+      const deltaX = touchStartXRef.current - endX;
+      if (deltaX > 40) {
+        goToNext();
+      } else if (deltaX < -40) {
+        goToPrev();
+      }
+      touchStartXRef.current = null;
+    }
+    setIsPaused(false);
+  };
 
   return (
     <section id="beranda" className="relative bg-white overflow-hidden">
@@ -33,15 +104,15 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
               <span>Spesialis Furnitur Alumunium • Rantau Rasau</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-brand-ink leading-[1.2]">
+            <h1 className="text-[28px] sm:text-4xl lg:text-[40px] font-extrabold tracking-[-0.015em] text-brand-ink leading-[1.28]">
               Lemari &amp; Furnitur Alumunium{' '}
-              <span className="text-brand-navy">Rapi, Kokoh, dan Bisa Custom Ukuran.</span>
+              <span className="text-brand-navy">Rapi, Kokoh &amp; Custom Ukuran.</span>
             </h1>
 
-            <p className="text-[16px] sm:text-lg text-brand-muted leading-relaxed max-w-xl">
-              Melayani pembuatan lemari pakaian, lemari hias kaca, rak piring alumunium, meja
-              dapur, hingga lemari set dapur untuk rumah Anda. Material anti rayap, anti karat,
-              dan bisa menyesuaikan ukuran ruangan di Rantau Rasau &amp; sekitarnya.
+            <p className="text-[15px] sm:text-[17px] text-brand-muted leading-[1.7] max-w-xl">
+              Melayani pembuatan lemari pakaian, lemari hias kaca, rak piring, meja dapur, hingga
+              set dapur custom. Dikerjakan rapi dari bahan anti rayap &amp; tahan air, siap antar ke
+              Rantau Rasau &amp; sekitarnya.
             </p>
 
             {/* CTA Utama & Sekunder */}
@@ -50,7 +121,7 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
                 href={consultationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-soft transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-base shadow-soft transition-all hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Konsultasi via WhatsApp</span>
@@ -75,7 +146,7 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
                   <span className="text-sm font-medium text-brand-muted">
                     Memuat rating pelanggan...
                   </span>
-                ) : (
+                ) : totalReviews > 0 ? (
                   <>
                     <StarRatingDisplay rating={averageRating} size="sm" />
                     <div className="text-sm">
@@ -88,19 +159,32 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
                       </span>
                     </div>
                   </>
+                ) : (
+                  <>
+                    <StarRatingDisplay rating={5} size="sm" />
+                    <div className="text-sm">
+                      <span className="font-bold text-brand-navy">Beri Ulasan Pertama Anda</span>
+                    </div>
+                  </>
                 )}
               </a>
 
               <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-muted">
                 <CheckCircle2 className="w-4 h-4 text-brand-whatsapp shrink-0" />
-                <span>Bengkel Lokal SK 11 Harapan Makmur</span>
+                <span>
+                  {siteConfig.address} • WA {siteConfig.whatsappDisplay}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Kolom Kanan: Foto Lemari Utama + Aksen Geometris Biru Muda */}
+          {/* Kolom Kanan: Carousel 5 Sampel Lemari + Aksen Geometris Biru Muda */}
           <div className="lg:col-span-6 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
+            <div
+              className="relative mx-auto max-w-lg lg:max-w-none"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
               {/* Aksen geometris biru muda halus */}
               <div
                 aria-hidden="true"
@@ -111,22 +195,98 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
                 className="absolute -bottom-5 -left-5 w-28 h-28 rounded-2xl bg-brand-accent/10 -z-10"
               />
 
-              <div className="relative rounded-3xl bg-white border border-slate-200/80 shadow-soft p-3 sm:p-4">
-                <img
-                  src={heroLemariImg}
-                  alt="Lemari pakaian alumunium 3 pintu cermin unggulan produksi TR Alumunium Rantau Rasau"
-                  loading="eager"
-                  className="w-full h-auto rounded-2xl object-cover bg-brand-surface"
-                />
+              <div className="relative rounded-3xl bg-white border border-slate-200/80 shadow-soft p-3 sm:p-5">
+                {/* Area Carousel Geser + Auto Slide */}
+                <div
+                  role="region"
+                  aria-roledescription="carousel"
+                  aria-label="Sampel produk unggulan TR Alumunium"
+                  className="relative overflow-hidden rounded-2xl bg-white touch-pan-y"
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
+                >
+                  {/* Penanda nomor slide */}
+                  <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-full bg-brand-navy/85 text-white text-xs font-bold shadow-sm">
+                    {safeSlideIndex + 1} / {totalSlides}
+                  </span>
 
-                {/* Badge info ringan di sudut gambar (tanpa harga) */}
-                <div className="mt-3 sm:mt-0 sm:absolute sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-sm border border-slate-200/90 rounded-2xl px-4 py-3 shadow-card">
+                  {/* Track gambar horizontal */}
+                  <div
+                    className="flex transition-transform duration-500 ease-out"
+                    style={{ transform: `translateX(-${safeSlideIndex * 100}%)` }}
+                  >
+                    {heroSamples.map((sample, index) => (
+                      <div
+                        key={sample.id}
+                        className="w-full shrink-0 aspect-[4/3] p-2 sm:p-4 flex items-center justify-center bg-white"
+                      >
+                        <img
+                          src={sample.imageUrl}
+                          alt={`${sample.name} produksi TR Alumunium Rantau Rasau`}
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          draggable={false}
+                          className="w-full h-full object-contain select-none"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tombol Geser Kiri & Kanan */}
+                  <button
+                    type="button"
+                    onClick={goToPrev}
+                    aria-label="Sampel lemari sebelumnya"
+                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-brand-navy shadow-sm flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={goToNext}
+                    aria-label="Sampel lemari berikutnya"
+                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-brand-navy shadow-sm flex items-center justify-center transition-colors"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Indikator Titik (5 Sampel) */}
+                <div
+                  className="mt-3 flex items-center justify-center gap-1.5"
+                  aria-label="Pilih sampel lemari"
+                >
+                  {heroSamples.map((sample, index) => {
+                    const isCurrent = index === safeSlideIndex;
+                    return (
+                      <button
+                        key={sample.id}
+                        type="button"
+                        onClick={() => setActiveSlide(index)}
+                        aria-label={`Tampilkan sampel ${index + 1}: ${sample.name}`}
+                        aria-current={isCurrent ? 'true' : undefined}
+                        className="p-1 focus:outline-none"
+                      >
+                        <span
+                          className={`block h-2 rounded-full transition-all ${
+                            isCurrent
+                              ? 'w-7 bg-brand-royal'
+                              : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Badge info dinamis mengikuti slide aktif */}
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 bg-brand-surface border border-slate-200/90 rounded-2xl px-4 py-3">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-brand-royal">
-                      Model Unggulan
+                      Model Unggulan • {activeSample.category}
                     </p>
                     <p className="text-sm sm:text-base font-bold text-brand-ink">
-                      Lemari 3 Pintu Cermin &amp; Pesanan Custom
+                      {activeSample.name} • Bisa Custom
                     </p>
                   </div>
                   <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accentHover text-xs font-bold">

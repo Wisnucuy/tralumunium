@@ -7,7 +7,7 @@ import rakSepatuSerbagunaImg from '../assets/rak-sepatu-serbaguna.svg';
 import mejaDapurKomporImg from '../assets/meja-dapur-kompor.svg';
 import mejaDapurPersiapanImg from '../assets/meja-dapur-persiapan.svg';
 import lemariSetDapurGantungImg from '../assets/lemari-set-dapur-gantung.svg';
-import lemariSetDapurLImg from '../assets/lemari-set-dapur-l.svg';
+import { resolveProductPhoto } from '../lib/productImages';
 import type { Product, ProductCategory } from '../types';
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -18,166 +18,222 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   'Lemari Set Dapur',
 ];
 
+const lemariPakaianSlidingUrl = resolveProductPhoto(
+  'lemari-pakaian-3-pintu-sliding-cermin.jpg',
+  lemariPakaianSlidingImg,
+);
+const lemariPakaian2PintuRiasUrl = resolveProductPhoto(
+  'lemari-pakaian-2-pintu-meja-rias.jpg',
+  lemariPakaian3PintuImg,
+);
+const lemariPakaian1PintuRiasUrl = resolveProductPhoto(
+  'lemari-pakaian-1-pintu-meja-rias.jpg',
+  lemariPakaian3PintuImg,
+);
+const lemariHias6PintuUrl = resolveProductPhoto(
+  'lemari-hias-6-pintu-list-emas.jpg',
+  lemariHiasEmasImg,
+);
+const lemariHias3PintuUrl = resolveProductPhoto(
+  'lemari-hias-3-pintu-list-emas.jpg',
+  lemariHiasMinimalisImg,
+);
+const rakPiring3PintuUrl = resolveProductPhoto(
+  'rak-piring-3-pintu-keramik-marmer.jpg',
+  rakPiring3SusunImg,
+);
+const rakSerbaguna6SusunUrl = resolveProductPhoto(
+  'rak-serbaguna-2-pintu-6-susun.jpg',
+  rakSepatuSerbagunaImg,
+);
+const mejaDapurWastafelUrl = resolveProductPhoto(
+  'meja-dapur-wastafel-marmer.jpg',
+  mejaDapurPersiapanImg,
+);
+const mejaDapurKomporUrl = resolveProductPhoto(
+  'meja-dapur-kompor-marmer-gold.jpg',
+  mejaDapurKomporImg,
+);
+const lemariSetDapurMenaraUrl = resolveProductPhoto(
+  'lemari-set-dapur-menara-marmer.jpg',
+  lemariSetDapurGantungImg,
+);
+
 /**
- * Daftar produk katalog TR Alumunium.
- * Untuk mengganti foto dengan foto asli produk bengkel:
- * 1. Letakkan file gambar (.jpg/.webp/.png) di folder src/assets/
- * 2. Ubah baris `import ... from '../assets/...'` di bagian atas file ini.
+ * Daftar 10 produk utama katalog TR Alumunium.
+ * 6 produk pertama ditampilkan di tab "Semua" (2 baris penuh 3 kolom) agar
+ * seluruh 5 kategori dan 3 produk multi-sudut langsung terlihat rapi.
  */
 export const products: Product[] = [
   {
-    id: 'lemari-pakaian-3-pintu-cermin',
-    name: 'Lemari Pakaian 3 Pintu Cermin',
+    id: 'lemari-pakaian-3-pintu-sliding-cermin',
+    name: 'Lemari Pakaian 3 Pintu Sliding Cermin',
     category: 'Lemari Pakaian',
-    dimensions: 'P 150 x L 50 x T 190 cm',
+    dimensions: 'P 160 x L 55 x T 195 cm',
     shortDescription:
-      'Lemari pakaian 3 pintu dengan cermin penuh di tengah, ruang gantung baju panjang, dan rak lipat rapi.',
+      'Lemari pakaian 3 pintu geser (sliding) rangka alumunium hitam modern dengan panel putih bersih dan cermin vertikal di pintu tengah.',
     features: [
-      'Rangka alumunium tebal anti rayap & anti lembab',
-      'Panel ACP berkualitas & kaca cermin jernih',
-      'Dilengkapi kunci pengaman tiap pintu',
-      'Roda bawah kokoh sehingga mudah digeser saat bersih-bersih',
+      'Sistem 3 pintu geser (sliding) hemat ruang buka pintu',
+      'Rangka alumunium hitam kokoh anti rayap & anti karat',
+      'Panel putih bersih dengan cermin vertikal di pintu tengah',
+      'Dilengkapi roda bawah sehingga mudah digeser saat bersih-bersih',
     ],
-    imageUrl: lemariPakaian3PintuImg,
+    imageUrl: lemariPakaianSlidingUrl,
     isFeatured: true,
   },
   {
-    id: 'lemari-pakaian-2-pintu-sliding',
-    name: 'Lemari Pakaian 2 Pintu Sliding',
+    id: 'lemari-hias-6-pintu-list-emas',
+    name: 'Lemari Hias 6 Pintu Kaca List Emas',
+    category: 'Lemari Hias',
+    dimensions: 'P 240 x L 45 x T 205 cm',
+    shortDescription:
+      'Lemari hias besar 6 pintu kaca bening untuk ruang tamu luas, cocok memajang pecah belah, piala, maupun koleksi keluarga dengan aksen list emas.',
+    features: [
+      '6 pintu kaca bening dengan rak kaca 3 tingkat & lis emas mewah',
+      '4 pintu kabinet bawah dan 2 laci tengah berbingkai emas',
+      'Seluruh pintu dan laci dilengkapi kunci pengaman masing-masing',
+      'Rangka alumunium putih bersih, kokoh, dan mudah dilap',
+    ],
+    imageUrl: lemariHias6PintuUrl,
+    galleryImages: [
+      { label: 'Tampak Depan', url: lemariHias6PintuUrl },
+      { label: 'Tampak Samping', url: '/images/products/lemari-hias-6-pintu-samping.jpg' },
+      { label: 'Tampak Belakang', url: '/images/products/lemari-hias-6-pintu-belakang.jpg' },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: 'rak-piring-3-pintu-keramik-marmer',
+    name: 'Rak Piring Alumunium 3 Pintu Keramik Marmer',
+    category: 'Rak Alumunium',
+    dimensions: 'P 130 x L 48 x T 180 cm',
+    shortDescription:
+      'Rak piring dapur 3 pintu rangka putih dengan meja & dinding keramik motif marmer, rak piring kaca di atas serta rak kawat tarik di bagian bawah.',
+    features: [
+      'Bagian atas 3 pintu kaca berisi rak susun piring & gelas rapi',
+      'Meja tengah & backsplash keramik motif marmer mudah dibersihkan',
+      'Bagian bawah 3 pintu kaca lengkap dengan rak kawat serbaguna',
+      'Tertutup rapat, higienis, bebas tikus, dan tahan air',
+    ],
+    imageUrl: rakPiring3PintuUrl,
+    isFeatured: true,
+  },
+  {
+    id: 'meja-dapur-wastafel-marmer',
+    name: 'Meja Dapur Wastafel & Rak Piring Marmer',
+    category: 'Meja Dapur',
+    dimensions: 'P 280 x L 60 x T 115 cm',
+    shortDescription:
+      'Meja dapur panjang full keramik motif marmer putih lengkap dengan bak cuci piring stainless, rak tirisan atas, dan 7 pintu kabinet bawah.',
+    features: [
+      'Sudah termasuk bak cuci piring (wastafel) stainless steel + tirisan',
+      'Dilengkapi rak tirisan piring alumunium tepat di atas wastafel',
+      'Permukaan meja & dinding belakang keramik marmer tahan air & minyak',
+      '7 pintu kabinet bawah luas untuk menyimpan panci dan stok dapur',
+    ],
+    imageUrl: mejaDapurWastafelUrl,
+    isFeatured: true,
+  },
+  {
+    id: 'lemari-set-dapur-menara-marmer',
+    name: 'Lemari Set Dapur Menara & Kabinet Marmer',
+    category: 'Lemari Set Dapur',
+    dimensions: 'P 180 x L 50 x T 205 cm',
+    shortDescription:
+      'Paket lemari set dapur menyatu: menara rak piring 2 pintu kaca tinggi di kiri dengan kabinet gantung atas, backsplash marmer emas, dan kabinet bawah.',
+    features: [
+      'Menara lemari tinggi 2 pintu kaca berisi 4 tingkat rak piring',
+      'Kabinet gantung 2 pintu atas & meja keramik motif marmer emas',
+      'Kabinet bawah 2 pintu kaca dengan rak kawat tarik berkunci',
+      'Ukuran & tata letak bisa dipesan custom sesuai luas dapur Anda',
+    ],
+    imageUrl: lemariSetDapurMenaraUrl,
+    galleryImages: [
+      { label: 'Tampak Depan', url: lemariSetDapurMenaraUrl },
+      { label: 'Tampak Samping', url: '/images/products/lemari-set-dapur-samping.jpg' },
+      { label: 'Tampak Belakang', url: '/images/products/lemari-set-dapur-belakang.jpg' },
+    ],
+    isFeatured: true,
+  },
+  {
+    id: 'lemari-pakaian-1-pintu-meja-rias',
+    name: 'Lemari Pakaian 1 Pintu & Meja Rias List Emas',
     category: 'Lemari Pakaian',
-    dimensions: 'P 120 x L 52 x T 190 cm',
+    dimensions: 'P 110 x L 50 x T 190 cm',
     shortDescription:
-      'Hemat ruang dengan pintu geser halus, cocok untuk kamar minimalis agar akses tetap lega.',
+      'Model ringkas untuk kamar minimalis: 1 pintu pakaian tinggi menyatu dengan meja rias cermin, laci berkunci, dan kabinet bawah list emas.',
     features: [
-      'Rel pintu sliding ringan dan tidak mudah macet',
-      'Kombinasi kaca es modern dan panel ACP',
-      'Sekat gantung dan ambalan susun kuat',
-      'Tersedia pilihan warna rangka silver, putih, atau hitam',
+      '1 pintu lemari pakaian tinggi dilengkapi kunci pengaman',
+      'Meja rias cermin jernih dengan rak terbuka serbaguna',
+      '1 laci tarik dan 1 pintu kabinet bawah berlist emas mewah',
+      'Rangka putih bersih anti rayap dengan roda bawah kokoh',
     ],
-    imageUrl: lemariPakaianSlidingImg,
+    imageUrl: lemariPakaian1PintuRiasUrl,
+    galleryImages: [
+      { label: 'Tampak Depan', url: lemariPakaian1PintuRiasUrl },
+      { label: 'Tampak Samping', url: '/images/products/lemari-pakaian-1-pintu-samping.jpg' },
+      { label: 'Tampak Belakang', url: '/images/products/lemari-pakaian-1-pintu-belakang.jpg' },
+    ],
   },
   {
-    id: 'lemari-hias-kaca-list-emas',
-    name: 'Lemari Hias Kaca List Emas',
+    id: 'lemari-pakaian-2-pintu-meja-rias',
+    name: 'Lemari Pakaian 2 Pintu & Meja Rias List Emas',
+    category: 'Lemari Pakaian',
+    dimensions: 'P 160 x L 50 x T 190 cm',
+    shortDescription:
+      'Lemari pakaian 2 pintu panel putih list emas lengkap dengan cermin rias samping, cermin badan ramping di kiri, laci berkunci, dan kabinet bawah.',
+    features: [
+      '2 pintu pakaian utama berkunci dengan aksen list emas elegan',
+      'Menyatu dengan meja rias cermin besar & cermin ramping di sisi kiri',
+      'Dilengkapi 1 laci rias berkunci dan pintu kabinet penyimpanan bawah',
+      'Roda putar kokoh di bagian bawah untuk kemudahan pindah posisi',
+    ],
+    imageUrl: lemariPakaian2PintuRiasUrl,
+    isFeatured: true,
+  },
+  {
+    id: 'lemari-hias-3-pintu-list-emas',
+    name: 'Lemari Hias 3 Pintu Kaca List Emas',
     category: 'Lemari Hias',
-    dimensions: 'P 120 x L 42 x T 185 cm',
+    dimensions: 'P 130 x L 42 x T 195 cm',
     shortDescription:
-      'Etalase pajangan ruang tamu dengan aksen list emas elegan untuk koleksi piring hias, piala, maupun tas.',
+      'Lemari pajangan 3 pintu kaca bening dengan aksen garis emas elegan serta 3 pintu kabinet tertutup di bagian bawah.',
     features: [
-      'Profil alumunium list emas mewah & tahan pudar',
-      'Kaca bening tebal dengan ambalan kaca rapi',
-      'Kabinet bawah tertutup untuk penyimpanan ekstra',
-      'Kunci pintu presisi agar koleksi tetap aman dari debu',
+      '3 pintu etalase kaca dengan rak kaca bertingkat yang rapi',
+      'Aksen list emas simetris di kaca display & 3 pintu kabinet bawah',
+      'Setiap pintu dilengkapi handle dan kunci pengaman',
+      'Cocok untuk ruang tamu maupun ruang makan keluarga',
     ],
-    imageUrl: lemariHiasEmasImg,
-    isFeatured: true,
+    imageUrl: lemariHias3PintuUrl,
   },
   {
-    id: 'lemari-hias-2-pintu-minimalis',
-    name: 'Lemari Hias 2 Pintu Minimalis',
-    category: 'Lemari Hias',
-    dimensions: 'P 90 x L 40 x T 180 cm',
-    shortDescription:
-      'Desain bersih dan ringkas untuk sudut ruang tamu atau ruang makan tanpa memakan banyak tempat.',
-    features: [
-      'Kaca display bening dengan jarak rak seimbang',
-      'Rangka alumunium kokoh anti karat & anti keropos',
-      'Laci/kabinet bawah serbaguna',
-      'Bisa request tambahan cermin bagian belakang',
-    ],
-    imageUrl: lemariHiasMinimalisImg,
-  },
-  {
-    id: 'rak-piring-alumunium-3-pintu',
-    name: 'Rak Piring Alumunium 3 Pintu',
+    id: 'rak-serbaguna-2-pintu-6-susun',
+    name: 'Rak Serbaguna 2 Pintu Kaca 6 Susun',
     category: 'Rak Alumunium',
-    dimensions: 'P 120 x L 45 x T 175 cm',
+    dimensions: 'P 95 x L 40 x T 180 cm',
     shortDescription:
-      'Rak piring & lauk dapur 3 pintu yang higienis, anti tikus, serta mudah dilap dan dibersihkan.',
+      'Lemari rak kaca tinggi 2 pintu dengan 6 tingkat palang alumunium, praktis untuk menyimpan perlengkapan dapur, bahan makanan, buku, atau tas.',
     features: [
-      'Bagian atas kaca tertutup rapat bebas debu',
-      'Tatakan tengah keramik tahan panas & anti air',
-      'Sirkulasi udara rapi di bagian bawah',
-      'Kaki/roda kokoh untuk beban peralatan makan keluarga',
+      '2 pintu kaca bening tinggi dengan handle hitam & kunci',
+      '6 tingkat susunan rak palang alumunium kuat dan rapi',
+      'Bagian kaki bawah dilengkapi lubang ventilasi anti pengap',
+      'Anti karat, anti rayap, dan aman dicuci langsung dengan air',
     ],
-    imageUrl: rakPiring3SusunImg,
-    isFeatured: true,
+    imageUrl: rakSerbaguna6SusunUrl,
   },
   {
-    id: 'rak-sepatu-kaca-5-susun',
-    name: 'Rak Sepatu & Serbaguna 5 Susun',
-    category: 'Rak Alumunium',
-    dimensions: 'P 90 x L 36 x T 145 cm',
-    shortDescription:
-      'Rak penyimpanan sepatu atau barang rumah tangga berpenutup kaca agar teras rumah selalu tampak rapi.',
-    features: [
-      '5 susun rak alumunium mudah dicuci',
-      'Pintu kaca bersih dengan lubang ventilasi anti pengap',
-      'Tahan hujan ringan dan kelembaban teras',
-      'Jumlah susunan dapat disesuaikan pesanan',
-    ],
-    imageUrl: rakSepatuSerbagunaImg,
-  },
-  {
-    id: 'meja-dapur-kompor-3-pintu',
-    name: 'Meja Dapur Kompor 3 Pintu',
+    id: 'meja-dapur-kompor-marmer-gold',
+    name: 'Meja Dapur Kompor Marmer Gold 4 Pintu',
     category: 'Meja Dapur',
-    dimensions: 'P 150 x L 52 x T 82 cm',
+    dimensions: 'P 180 x L 52 x T 95 cm',
     shortDescription:
-      'Meja kompor keramik lengkap dengan tempat penyimpanan tabung gas dan ruang wajan/panci di bagian bawah.',
+      'Meja dapur bertingkat motif marmer urat emas dengan area khusus kompor gas di kanan, meja racik di kiri, dan 4 pintu kaca rak kawat di bawah.',
     features: [
-      'Permukaan keramik kuat menahan panas kompor 2 tungku',
-      'Kompartemen khusus tabung gas dengan kisi ventilasi',
-      'Rangka alumunium anti lapuk meski terkena cipratan air',
-      'Lubang selang gas rapi & aman',
+      'Desain bertingkat khusus dudukan kompor & meja persiapan masak',
+      'Top meja & backsplash motif marmer urat emas tahan panas',
+      '4 pintu kaca bawah berisi rak kawat ganda & dilengkapi kunci',
+      'Rangka alumunium putih anti lapuk terkena cipratan air dapur',
     ],
-    imageUrl: mejaDapurKomporImg,
-    isFeatured: true,
-  },
-  {
-    id: 'meja-dapur-persiapan-2-laci',
-    name: 'Meja Dapur Persiapan 2 Laci',
-    category: 'Meja Dapur',
-    dimensions: 'P 120 x L 55 x T 82 cm',
-    shortDescription:
-      'Meja racik dapur serbaguna dengan dua laci sendok/bumbu dan dua pintu kabinet penyimpanan.',
-    features: [
-      'Top meja keramik tebal mudah dibersihkan',
-      '2 laci tarik halus untuk alat makan & bumbu',
-      'Kabinet bawah luas dan anti rayap',
-      'Tinggi nyaman untuk aktivitas memasak harian',
-    ],
-    imageUrl: mejaDapurPersiapanImg,
-  },
-  {
-    id: 'lemari-set-dapur-atas-bawah',
-    name: 'Lemari Set Dapur Atas & Bawah',
-    category: 'Lemari Set Dapur',
-    dimensions: 'P 200 x L 50 x T 210 cm (Custom)',
-    shortDescription:
-      'Paket kitchen set alumunium kabinet gantung dan meja bawah agar dapur terlihat modern, rapi, dan awet.',
-    features: [
-      'Material full alumunium & panel ACP tahan air dan uap masak',
-      'Kombinasi warna biru navy, putih, atau motif kayu sesuai selera',
-      'Pengukuran langsung ke lokasi area Rantau Rasau',
-      'Engsel kokoh & kaca buram/bening pilihan',
-    ],
-    imageUrl: lemariSetDapurGantungImg,
-    isFeatured: true,
-  },
-  {
-    id: 'lemari-set-dapur-model-l',
-    name: 'Lemari Set Dapur Sudut Model L',
-    category: 'Lemari Set Dapur',
-    dimensions: 'Custom Menyesuaikan Luas Dapur',
-    shortDescription:
-      'Solusi kitchen set sudut lengkap dengan lemari tinggi penyimpanan barang kering agar dapur makin lega.',
-    features: [
-      'Desain mengikuti bentuk sudut & posisi wastafel dapur',
-      'Tahan rayap, tahan jamur, dan tidak melengkung',
-      'Finishing presisi rapi dari tim bengkel TR Alumunium',
-      'Gratis konsultasi denah & sketsa ukuran awal',
-    ],
-    imageUrl: lemariSetDapurLImg,
+    imageUrl: mejaDapurKomporUrl,
   },
 ];

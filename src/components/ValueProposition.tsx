@@ -14,7 +14,7 @@ const ADVANTAGES = [
   {
     icon: Wrench,
     title: 'Pengerjaan Rapi & Presisi',
-    description: 'Sambungan kuat, pintu simetris, dan finishing bersih dari bengkel kami sendiri.',
+    description: 'Sambungan kuat, pintu simetris, dan finishing bersih dikerjakan langsung di rumah.',
   },
   {
     icon: Headphones,

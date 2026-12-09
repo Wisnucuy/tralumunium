@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, Ruler, Sparkles, X } from 'lucide-react';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
-import type { Product } from '../types';
+import type { Product, ProductGalleryImage } from '../types';
 import { WhatsAppIcon } from './BrandIcons';
 
 interface ProductModalProps {
@@ -10,6 +10,12 @@ interface ProductModalProps {
 }
 
 export function ProductModal({ product, onClose }: ProductModalProps) {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [product?.id]);
+
   useEffect(() => {
     if (!product) return;
 
@@ -33,6 +39,14 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     return null;
   }
 
+  const images: ProductGalleryImage[] =
+    product.galleryImages && product.galleryImages.length > 0
+      ? product.galleryImages
+      : [{ label: 'Tampak Depan', url: product.imageUrl }];
+
+  const safeIndex = activeImageIndex < images.length ? activeImageIndex : 0;
+  const activeImage = images[safeIndex];
+  const hasMultipleAngles = images.length > 1;
   const waUrl = buildProductWhatsAppUrl(product.name, product.dimensions);
 
   return (
@@ -44,7 +58,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-slate-200"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-slate-200"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Tombol Tutup */}
@@ -58,13 +72,59 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          {/* Foto Besar Produk */}
-          <div className="md:col-span-5 bg-brand-surface p-4 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-200">
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="w-full aspect-[4/3] md:aspect-square object-contain rounded-2xl bg-white border border-slate-200/70"
-            />
+          {/* Foto Besar Produk + Multi-Sudut Thumbnail Switcher */}
+          <div className="md:col-span-5 bg-brand-surface p-4 sm:p-6 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-200">
+            <div className="relative rounded-2xl bg-white border border-slate-200/80 p-3">
+              {hasMultipleAngles && (
+                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-brand-navy/90 text-white text-[11px] font-bold">
+                  {activeImage.label}
+                </span>
+              )}
+              <img
+                src={activeImage.url}
+                alt={`${product.name} - ${activeImage.label}`}
+                onError={(event) => {
+                  if (event.currentTarget.src !== product.imageUrl) {
+                    event.currentTarget.src = product.imageUrl;
+                  }
+                }}
+                className="w-full aspect-[4/3] md:aspect-square object-contain rounded-xl bg-white"
+              />
+            </div>
+
+            {/* Thumbnail Switcher & Tab Sudut (hanya jika foto > 1) */}
+            {hasMultipleAngles && (
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {images.map((angle, index) => {
+                  const isActive = index === safeIndex;
+                  return (
+                    <button
+                      key={angle.label}
+                      type="button"
+                      onClick={() => setActiveImageIndex(index)}
+                      aria-pressed={isActive}
+                      className={`rounded-xl p-1.5 border text-center transition-all flex flex-col items-center gap-1 ${
+                        isActive
+                          ? 'border-brand-royal bg-brand-royal/5 ring-2 ring-brand-royal/20 text-brand-navy'
+                          : 'border-slate-200 bg-white text-brand-muted hover:border-brand-royal/40'
+                      }`}
+                    >
+                      <img
+                        src={angle.url}
+                        alt={`${product.name} - ${angle.label}`}
+                        onError={(event) => {
+                          if (event.currentTarget.src !== product.imageUrl) {
+                            event.currentTarget.src = product.imageUrl;
+                          }
+                        }}
+                        className="w-full aspect-[4/3] object-contain rounded-lg bg-white"
+                      />
+                      <span className="text-[11px] font-bold leading-tight">{angle.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Detail & CTA */}

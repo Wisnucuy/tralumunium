@@ -52,7 +52,7 @@ export function CustomerGallery() {
           </h2>
           <p className="mt-3 text-[15px] sm:text-base text-brand-muted leading-relaxed">
             Contoh hasil perakitan dan pemasangan lemari, rak piring, serta kitchen set alumunium
-            dari bengkel TR Alumunium. Ketuk foto untuk memperbesar.
+            dari rumah produksi TR Alumunium. Ketuk foto untuk memperbesar.
           </p>
         </div>
 
@@ -65,12 +65,12 @@ export function CustomerGallery() {
               onClick={() => setActiveIndex(index)}
               className="group text-left bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft hover:border-brand-royal/30 overflow-hidden transition-all flex flex-col"
             >
-              <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-white border-b border-slate-100 p-3 overflow-hidden">
                 <img
                   src={item.imageUrl}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <span
                   aria-hidden="true"
@@ -118,7 +118,7 @@ export function CustomerGallery() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative bg-slate-100 aspect-[4/3] max-h-[72vh] w-full flex items-center justify-center">
+            <div className="relative bg-white p-4 aspect-[4/3] max-h-[72vh] w-full flex items-center justify-center">
               <img
                 src={activeItem.imageUrl}
                 alt={activeItem.title}

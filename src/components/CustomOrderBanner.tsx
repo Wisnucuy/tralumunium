@@ -35,6 +35,12 @@ export function CustomOrderBanner() {
                 pintu, sekat dalam, hingga pilihan warna kaca dan list rangka sesuai selera
                 keluarga Anda.
               </p>
+
+              <p className="rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-sky-50 leading-relaxed">
+                <strong className="text-brand-accent">Panduan Ukur Mini:</strong> Cukup ukur{' '}
+                <strong className="font-semibold text-white">Panjang × Lebar × Tinggi</strong> area
+                ruangan Anda, atau kirim fotonya lewat WhatsApp—kami bantu hitungkan.
+              </p>
             </div>
 
             <div className="shrink-0">

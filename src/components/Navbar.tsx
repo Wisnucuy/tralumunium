@@ -1,9 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import logoImg from '../assets/logo-tr-alumunium.svg';
 import { siteConfig } from '../data/siteConfig';
-import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
-import { WhatsAppIcon } from './BrandIcons';
+import { BrandLogo } from './BrandIcons';
 
 const NAV_LINKS = [
   { label: 'Beranda', href: '#beranda' },
@@ -14,75 +12,110 @@ const NAV_LINKS = [
   { label: 'Testimoni', href: '#testimoni' },
 ] as const;
 
+type NavHref = (typeof NAV_LINKS)[number]['href'];
+
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const waUrl = buildGeneralConsultationWhatsAppUrl();
+  const [activeHref, setActiveHref] = useState<NavHref>('#beranda');
+  const scrollLockUntilRef = useRef<number>(0);
 
-  const closeMenu = () => setIsMobileMenuOpen(false);
+  useEffect(() => {
+    const updateActiveOnScroll = () => {
+      if (Date.now() < scrollLockUntilRef.current) {
+        return;
+      }
+
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 40) {
+        setActiveHref('#testimoni');
+        return;
+      }
+
+      const triggerOffset = 130;
+      let currentActive: NavHref = '#beranda';
+
+      for (const link of NAV_LINKS) {
+        const sectionId = link.href.slice(1);
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= triggerOffset) {
+            currentActive = link.href;
+          }
+        }
+      }
+
+      setActiveHref(currentActive);
+    };
+
+    updateActiveOnScroll();
+    window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveOnScroll);
+  }, []);
+
+  const handleLinkClick = (href: NavHref) => {
+    setActiveHref(href);
+    scrollLockUntilRef.current = Date.now() + 800;
+    setIsMobileMenuOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[72px] gap-4">
-          {/* Kiri: Logo + Nama Brand */}
+    <header className="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-sm">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-[68px] sm:h-20 gap-3 sm:gap-4">
+          {/* Kiri: Logo Asli menyatu dengan latar putih + Nama Brand TR ALUMUNIUM */}
           <a
             href="#beranda"
-            onClick={closeMenu}
-            className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
+            onClick={() => handleLinkClick('#beranda')}
+            className="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0"
           >
-            <img
-              src={logoImg}
-              alt="Logo TR Alumunium"
-              className="w-10 h-10 rounded-xl shadow-sm transition-transform group-hover:scale-105"
-            />
+            <BrandLogo className="w-[84px] h-12 sm:w-[118px] sm:h-16 bg-white transition-transform group-hover:scale-[1.03] shrink-0" />
             <div className="leading-tight">
-              <span className="block text-base sm:text-lg font-extrabold tracking-tight text-brand-navy">
+              <span className="block text-sm sm:text-lg font-extrabold tracking-tight text-brand-navy whitespace-nowrap">
                 {siteConfig.brandNavbarTitle}
               </span>
-              <span className="block text-xs font-medium text-brand-muted">
+              <span className="block text-[11px] sm:text-xs font-medium text-brand-muted whitespace-nowrap">
                 Rantau Rasau
               </span>
             </div>
           </a>
 
-          {/* Tengah: Navigasi Desktop */}
+          {/* Kanan (Desktop): Navigasi Utama dengan Indikator Menu Aktif */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-1.5"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 rounded-lg text-[15px] font-semibold text-brand-muted hover:text-brand-navy hover:bg-brand-surface transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleLinkClick(link.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative px-3.5 py-2 rounded-xl text-[15px] font-bold transition-all ${
+                    isActive
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-brand-muted hover:text-brand-navy hover:bg-brand-surface'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Kanan: Tombol Hubungi WA + Hamburger Mobile */}
-          <div className="flex items-center gap-2">
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white text-sm sm:text-[15px] font-bold shadow-sm transition-colors whitespace-nowrap"
-            >
-              <WhatsAppIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
-              <span>Hubungi WA</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              aria-expanded={isMobileMenuOpen}
-              aria-label={isMobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-              className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-slate-200 text-brand-navy hover:bg-brand-surface transition-colors"
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+          {/* Kanan (Mobile): Tombol Hamburger Menu */}
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl border border-slate-200 text-brand-navy hover:bg-brand-surface transition-colors"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
 
@@ -91,30 +124,29 @@ export function Navbar() {
         <div className="lg:hidden border-t border-slate-200 bg-white shadow-lg">
           <nav
             aria-label="Menu navigasi mobile"
-            className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1"
+            className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1.5"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="flex items-center min-h-[44px] px-3 rounded-xl text-base font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-navy transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-2 mt-1 border-t border-slate-100">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-                className="flex items-center justify-center gap-2 min-h-[46px] w-full rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-base transition-colors"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                <span>Chat WhatsApp ({siteConfig.whatsappDisplay})</span>
-              </a>
-            </div>
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleLinkClick(link.href)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`flex items-center justify-between min-h-[44px] px-3.5 rounded-xl text-base font-bold transition-colors ${
+                    isActive
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-brand-ink hover:bg-brand-surface hover:text-brand-navy'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {isActive && (
+                    <span className="w-2 h-2 rounded-full bg-brand-accent" aria-hidden="true" />
+                  )}
+                </a>
+              );
+            })}
           </nav>
         </div>
       )}

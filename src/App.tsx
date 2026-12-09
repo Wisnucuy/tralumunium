@@ -6,6 +6,7 @@ import { FaqAccordion } from './components/FaqAccordion';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { HowToOrder } from './components/HowToOrder';
 import { Navbar } from './components/Navbar';
 import { ProductCatalog } from './components/ProductCatalog';
 import { ProductModal } from './components/ProductModal';
@@ -68,6 +69,7 @@ export function App() {
         <CustomOrderBanner />
         <CustomerGallery />
         <AboutSection />
+        <HowToOrder />
         <FaqAccordion />
         <TestimonialSection
           testimonials={testimonials}

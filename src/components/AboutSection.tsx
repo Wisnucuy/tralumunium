@@ -41,7 +41,7 @@ export function AboutSection() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-ink tracking-tight leading-snug">
-              Bengkel Alumunium Terpercaya Warga Rantau Rasau
+              Spesialis Alumunium Terpercaya Warga Rantau Rasau
             </h2>
 
             <p className="text-[15px] sm:text-base text-brand-muted leading-relaxed">
@@ -52,7 +52,7 @@ export function AboutSection() {
             </p>
 
             <p className="text-[15px] sm:text-base text-brand-muted leading-relaxed">
-              Setiap pesanan dirakit langsung di bengkel kami di{' '}
+              Setiap pesanan dirakit langsung di rumah kami di{' '}
               <strong className="text-brand-ink">{siteConfig.address}</strong> dengan perhatian
               pada ketepatan sudut, kekokohan rangka, dan kerapian finishing agar nyaman dipakai
               sehari-hari di rumah Anda.
@@ -87,7 +87,7 @@ export function AboutSection() {
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-bold">
                   <MapPin className="w-3.5 h-3.5 text-brand-accent" />
-                  <span>Lokasi Bengkel &amp; Kontak Resmi</span>
+                  <span>Lokasi Rumah &amp; Kontak Resmi</span>
                 </span>
                 <h3 className="mt-3 text-xl font-extrabold text-brand-ink">
                   Kunjungi atau Hubungi Kami
@@ -102,7 +102,7 @@ export function AboutSection() {
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">
-                      Alamat Bengkel
+                      Alamat Rumah
                     </p>
                     <p className="mt-0.5 text-base font-extrabold text-brand-ink">
                       {siteConfig.address}

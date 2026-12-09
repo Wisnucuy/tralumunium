@@ -40,7 +40,7 @@ export function TestimonialSection({
   const remainingCount = Math.max(0, testimonials.length - visibleCount);
 
   return (
-    <section id="testimoni" className="bg-white py-14 sm:py-20">
+    <section id="testimoni" className="bg-brand-surface py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Seksi + Ringkasan Rating */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -54,21 +54,37 @@ export function TestimonialSection({
             </h2>
             <p className="mt-3 text-[15px] sm:text-base text-brand-muted leading-relaxed">
               Ulasan asli dari keluarga dan pelanggan yang telah memesan lemari serta furnitur
-              alumunium di bengkel kami.
+              alumunium dari kami.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-brand-surface border border-slate-200 shrink-0">
-            <div>
-              <p className="text-2xl sm:text-3xl font-extrabold text-brand-navy leading-none">
-                {averageRating.toFixed(1)}
-                <span className="text-base font-bold text-brand-muted"> / 5.0</span>
-              </p>
-              <p className="mt-1 text-xs font-semibold text-brand-muted">
-                Berdasarkan {totalReviews} ulasan
-              </p>
-            </div>
-            <StarRatingDisplay rating={averageRating} size="md" />
+          <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-white border border-slate-200 shrink-0 shadow-sm">
+            {totalReviews > 0 ? (
+              <>
+                <div>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-brand-navy leading-none">
+                    {averageRating.toFixed(1)}
+                    <span className="text-base font-bold text-brand-muted"> / 5.0</span>
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-brand-muted">
+                    Berdasarkan {totalReviews} ulasan
+                  </p>
+                </div>
+                <StarRatingDisplay rating={averageRating} size="md" />
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">
+                    Belum Ada Ulasan
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-brand-muted">
+                    Menunggu ulasan pelanggan pertama
+                  </p>
+                </div>
+                <StarRatingDisplay rating={0} size="md" />
+              </>
+            )}
           </div>
         </div>
 
@@ -81,12 +97,12 @@ export function TestimonialSection({
                 {[1, 2, 3, 4].map((skeleton) => (
                   <div
                     key={skeleton}
-                    className="h-44 rounded-2xl bg-brand-surface border border-slate-200 animate-pulse p-5"
+                    className="h-44 rounded-2xl bg-white border border-slate-200 animate-pulse p-5"
                   />
                 ))}
               </div>
             ) : testimonials.length === 0 ? (
-              <div className="rounded-2xl bg-brand-surface border border-slate-200 p-8 text-center">
+              <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center">
                 <p className="text-base font-bold text-brand-ink">Belum ada ulasan yang ditampilkan.</p>
                 <p className="mt-1 text-sm text-brand-muted">
                   Jadilah pelanggan pertama yang membagikan pengalaman Anda melalui formulir di
@@ -99,7 +115,7 @@ export function TestimonialSection({
                   {visibleTestimonials.map((item) => (
                     <article
                       key={item.id}
-                      className="rounded-2xl bg-brand-surface border border-slate-200/90 p-5 flex flex-col justify-between gap-4"
+                      className="rounded-2xl bg-white border border-slate-200/90 shadow-card p-5 flex flex-col justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
@@ -117,7 +133,7 @@ export function TestimonialSection({
                         </div>
 
                         <p className="mt-3 text-[15px] text-brand-muted leading-relaxed">
-                          &ldquo;{item.comment}&rdquo;
+                          {`"${item.comment.trim()}"`}
                         </p>
                       </div>
 

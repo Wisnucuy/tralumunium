@@ -4,47 +4,73 @@ import galeri3Img from '../assets/galeri-3.svg';
 import galeri4Img from '../assets/galeri-4.svg';
 import galeri5Img from '../assets/galeri-5.svg';
 import galeri6Img from '../assets/galeri-6.svg';
+import { resolveGalleryPhoto } from '../lib/productImages';
 import type { GalleryItem } from '../types';
 
 /**
- * Galeri foto hasil pemasangan di rumah pelanggan.
- * Ganti import gambar di atas dengan foto asli hasil pemasangan TR Alumunium saat tersedia.
+ * Galeri foto hasil produk & pemasangan untuk pelanggan.
+ * Jika folder src/assets/gallery/ belum diisi foto terpisah, sistem otomatis
+ * menampilkan foto produk asli dari src/assets/products/ agar tampilan seragam.
  */
 export const galleryItems: GalleryItem[] = [
   {
-    id: 'galeri-lemari-pakaian-3-pintu',
-    title: 'Pemasangan Lemari Pakaian 3 Pintu Cermin',
+    id: 'galeri-lemari-sliding-cermin',
+    title: 'Lemari Pakaian 3 Pintu Sliding Cermin',
     location: 'Harapan Makmur, Rantau Rasau',
-    imageUrl: galeri1Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-1.jpg',
+      'lemari-pakaian-3-pintu-sliding-cermin.jpg',
+      galeri1Img,
+    ),
   },
   {
-    id: 'galeri-lemari-hias-ruang-tamu',
-    title: 'Lemari Hias Kaca List Emas Ruang Tamu',
+    id: 'galeri-lemari-hias-6-pintu',
+    title: 'Lemari Hias 6 Pintu Kaca List Emas',
     location: 'Rantau Rasau',
-    imageUrl: galeri2Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-2.jpg',
+      'lemari-hias-6-pintu-list-emas.jpg',
+      galeri2Img,
+    ),
   },
   {
-    id: 'galeri-rak-piring-dapur',
-    title: 'Rak Piring Alumunium 3 Pintu Anti Tikus',
+    id: 'galeri-rak-piring-marmer',
+    title: 'Rak Piring Alumunium 3 Pintu Keramik Marmer',
     location: 'SK 11, Rantau Rasau',
-    imageUrl: galeri3Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-3.jpg',
+      'rak-piring-3-pintu-keramik-marmer.jpg',
+      galeri3Img,
+    ),
   },
   {
-    id: 'galeri-meja-kompor-keramik',
-    title: 'Meja Kompor Keramik & Ruang Tabung Gas',
+    id: 'galeri-meja-dapur-wastafel',
+    title: 'Meja Dapur Wastafel & Rak Piring Marmer',
     location: 'Rantau Rasau & Sekitarnya',
-    imageUrl: galeri4Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-4.jpg',
+      'meja-dapur-wastafel-marmer.jpg',
+      galeri4Img,
+    ),
   },
   {
-    id: 'galeri-set-dapur-navy-putih',
-    title: 'Lemari Set Dapur Custom Navy & Putih',
+    id: 'galeri-lemari-set-dapur-menara',
+    title: 'Lemari Set Dapur Menara & Kabinet Marmer',
     location: 'Harapan Makmur, Rantau Rasau',
-    imageUrl: galeri5Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-5.jpg',
+      'lemari-set-dapur-menara-marmer.jpg',
+      galeri5Img,
+    ),
   },
   {
-    id: 'galeri-lemari-sliding-minimalis',
-    title: 'Lemari Pakaian 2 Pintu Sliding Kamar Minimalis',
+    id: 'galeri-lemari-pakaian-meja-rias',
+    title: 'Lemari Pakaian 2 Pintu & Meja Rias List Emas',
     location: 'Rantau Rasau',
-    imageUrl: galeri6Img,
+    imageUrl: resolveGalleryPhoto(
+      'galeri-6.jpg',
+      'lemari-pakaian-2-pintu-meja-rias.jpg',
+      galeri6Img,
+    ),
   },
 ];

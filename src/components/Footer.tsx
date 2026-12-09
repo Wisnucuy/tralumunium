@@ -1,14 +1,14 @@
 import { MapPin } from 'lucide-react';
-import logoImg from '../assets/logo-tr-alumunium.svg';
 import { siteConfig } from '../data/siteConfig';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
+import { BrandLogo, FacebookIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
 
 const QUICK_LINKS = [
   { label: 'Beranda', href: '#beranda' },
   { label: 'Katalog Produk', href: '#katalog' },
   { label: 'Galeri Pelanggan', href: '#galeri' },
   { label: 'Tentang Kami', href: '#tentang-kami' },
+  { label: 'Cara Pesan', href: '#cara-pesan' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Testimoni', href: '#testimoni' },
 ] as const;
@@ -18,16 +18,12 @@ export function Footer() {
 
   return (
     <footer className="bg-brand-navy text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-24 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
           {/* Brand & Alamat */}
           <div className="md:col-span-5 space-y-4">
-            <a href="#beranda" className="inline-flex items-center gap-3">
-              <img
-                src={logoImg}
-                alt="Logo TR Alumunium"
-                className="w-11 h-11 rounded-xl border border-white/20"
-              />
+            <a href="#beranda" className="inline-flex items-center gap-3.5">
+              <BrandLogo className="w-32 h-[72px] sm:w-36 sm:h-20 bg-white rounded-xl px-1.5 py-1 shadow-sm shrink-0" />
               <div>
                 <span className="block text-lg font-extrabold tracking-tight text-white">
                   {siteConfig.brandNavbarTitle}
@@ -128,7 +124,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-sky-200/90 text-center sm:text-left">
+        <div className="mt-10 pt-6 border-t border-white/15 md:pr-48 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-sky-200/90 text-center sm:text-left">
           <p>
             &copy; {siteConfig.copyrightYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.
           </p>

@@ -57,17 +57,27 @@ Pastikan **Node.js** (versi 18 atau lebih baru) sudah terpasang.
 
 ## Cara Mengganti Foto Produk, Logo & Galeri Pelanggan
 
-Saat ini proyek menggunakan aset ilustrasi SVG bersih di folder `src/assets/` agar tampilan langsung rapi saat dijalankan. Untuk menggantinya dengan foto asli bengkel TR Alumunium:
+Website otomatis membaca foto produk asli dari `src/assets/products/` (dengan fallback ke ilustrasi SVG di `src/assets/` jika file foto belum ditempatkan).
 
-1. Siapkan foto terkompresi (disarankan format `.webp` atau `.jpg` ukuran ringan, rasio `4:3`, di bawah 250 KB per foto agar cepat dimuat di 4G).
-2. Simpan file foto tersebut ke dalam folder `src/assets/`, misalnya:
-   - `src/assets/lemari-3-pintu-asli.webp`
-   - `src/assets/galeri-pasang-1.webp`
-3. Buka file data terkait dan ubah baris `import` gambarnya:
-   - **Foto Hero:** edit import `heroLemariImg` di `src/components/Hero.tsx`.
-   - **Logo Brand:** edit `src/assets/logo-tr-alumunium.svg` atau ubah import `logoImg` di `src/components/Navbar.tsx` dan `src/components/Footer.tsx`.
-   - **Foto Katalog Produk:** buka `src/data/products.ts`, ganti import gambar di bagian atas lalu pasangkan ke properti `imageUrl` produk yang sesuai.
-   - **Foto Galeri Pelanggan:** buka `src/data/gallery.ts`, ganti import gambar dan perbarui `title` serta `location`.
+1. Siapkan foto terkompresi (format `.jpg`, `.webp`, atau `.png`, disarankan di bawah 250 KB per foto agar cepat dimuat di 4G).
+2. Letakkan ke folder berikut sesuai nama filenya:
+   - **10 Foto Produk Utama (`src/assets/products/`):**
+     - `lemari-pakaian-3-pintu-sliding-cermin.jpg` (juga otomatis tampil di Hero Section)
+     - `lemari-pakaian-2-pintu-meja-rias.jpg`
+     - `lemari-pakaian-1-pintu-meja-rias.jpg`
+     - `lemari-hias-6-pintu-list-emas.jpg`
+     - `lemari-hias-3-pintu-list-emas.jpg`
+     - `rak-piring-3-pintu-keramik-marmer.jpg`
+     - `rak-serbaguna-2-pintu-6-susun.jpg`
+     - `meja-dapur-wastafel-marmer.jpg`
+     - `meja-dapur-kompor-marmer-gold.jpg`
+     - `lemari-set-dapur-menara-marmer.jpg`
+   - **Foto Galeri Pemasangan Khusus (`src/assets/gallery/`, opsional):** simpan `galeri-1.jpg` sampai `galeri-6.jpg` jika ingin menampilkan foto terpisah dari katalog produk.
+   - **Aset Publik Tambahan (`public/images/`):**
+     - `public/images/logo-tr.png` — logo utama Navbar & Footer
+     - `public/images/og-banner.jpg` — banner pratinjau tautan Open Graph (WhatsApp & Facebook)
+     - `public/images/products/*.jpg` — foto sudut samping & belakang pada modal detail produk
+3. Untuk mengubah nama, ukuran standar, fitur, atau urutan produk, edit `src/data/products.ts` (dan `src/data/gallery.ts` untuk judul galeri).
 
 ---
 
@@ -75,7 +85,7 @@ Saat ini proyek menggunakan aset ilustrasi SVG bersih di folder `src/assets/` ag
 
 Seluruh informasi utama usaha tersimpan terpusat di **`src/data/siteConfig.ts`** dan **`src/data/faq.ts`**:
 - Nomor WhatsApp (`0822 8071 1352` / `6282280711352`)
-- Akun Facebook (`Tr_Alumunium`) & Instagram (`@tralumuniumrantaurasau`)
+- Akun Facebook (`Tr_Alumunium`) & Instagram (`@tr_alumunium`)
 - Alamat bengkel (`SK 11 Harapan Makmur, Rantau Rasau`)
 - Jam operasional bengkel
 

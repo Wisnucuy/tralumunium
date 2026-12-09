@@ -12,7 +12,7 @@ export function FaqAccordion() {
   };
 
   return (
-    <section id="faq" className="bg-brand-surface py-14 sm:py-20">
+    <section id="faq" className="bg-white py-14 sm:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-2 text-brand-accent text-xs sm:text-sm font-bold uppercase tracking-wider">
@@ -37,8 +37,8 @@ export function FaqAccordion() {
             return (
               <div
                 key={item.id}
-                className={`rounded-2xl bg-white border transition-colors ${
-                  isOpen ? 'border-brand-royal/40 shadow-card' : 'border-slate-200'
+                className={`rounded-2xl bg-brand-surface border transition-colors ${
+                  isOpen ? 'border-brand-royal/40 shadow-card bg-white' : 'border-slate-200'
                 }`}
               >
                 <h3>

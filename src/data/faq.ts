@@ -17,7 +17,7 @@ export const faqItems: FaqItem[] = [
     id: 'estimasi-pengerjaan',
     question: 'Berapa lama estimasi waktu pengerjaannya?',
     answer:
-      'Untuk model standar seperti rak piring atau lemari pakaian 2–3 pintu umumnya memakan waktu sekitar 3–7 hari kerja tergantung antrean bengkel. Untuk pesanan set dapur atau ukuran custom penuh, estimasi waktu akan kami sampaikan secara transparan saat konsultasi di WhatsApp.',
+      'Untuk model standar seperti rak piring atau lemari pakaian 2–3 pintu umumnya memakan waktu sekitar 3–7 hari kerja tergantung antrean pesanan. Untuk pesanan set dapur atau ukuran custom penuh, estimasi waktu akan kami sampaikan secara transparan saat konsultasi di WhatsApp.',
   },
   {
     id: 'pengantaran-rumah',

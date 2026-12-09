@@ -5,6 +5,11 @@ export type ProductCategory =
   | 'Meja Dapur'
   | 'Lemari Set Dapur';
 
+export interface ProductGalleryImage {
+  label: string;
+  url: string;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -13,6 +18,7 @@ export interface Product {
   shortDescription: string;
   features: string[];
   imageUrl: string;
+  galleryImages?: ProductGalleryImage[];
   isFeatured?: boolean;
 }
 

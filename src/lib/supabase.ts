@@ -34,9 +34,19 @@ export interface SubmitTestimonialResult {
   persistedToSupabase: boolean;
 }
 
-const LOCAL_FALLBACK_STORAGE_KEY = 'tr_alumunium_fallback_testimonials_v1';
+const LEGACY_FALLBACK_STORAGE_KEY = 'tr_alumunium_fallback_testimonials_v1';
+const LOCAL_FALLBACK_STORAGE_KEY = 'tr_alumunium_fallback_testimonials_v2';
+
+function clearLegacyLocalFallback(): void {
+  try {
+    window.localStorage.removeItem(LEGACY_FALLBACK_STORAGE_KEY);
+  } catch {
+    // Abaikan jika browser membatasi akses localStorage
+  }
+}
 
 function readLocalFallbackAdditions(): Testimonial[] {
+  clearLegacyLocalFallback();
   try {
     const raw = window.localStorage.getItem(LOCAL_FALLBACK_STORAGE_KEY);
     if (!raw) return [];
@@ -72,6 +82,8 @@ function getMergedFallbackTestimonials(): Testimonial[] {
  * sistem otomatis beralih ke data contoh (graceful fallback).
  */
 export async function fetchTestimonials(): Promise<FetchTestimonialsResult> {
+  clearLegacyLocalFallback();
+
   if (!supabase) {
     return {
       items: getMergedFallbackTestimonials(),

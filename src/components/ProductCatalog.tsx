@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Eye, Ruler, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, Images, Ruler, Sparkles } from 'lucide-react';
 import { PRODUCT_CATEGORIES, products } from '../data/products';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
 import type { Product, ProductCategory } from '../types';
@@ -8,6 +8,7 @@ import { WhatsAppIcon } from './BrandIcons';
 type FilterTab = 'Semua' | ProductCategory;
 
 const FILTER_TABS: FilterTab[] = ['Semua', ...PRODUCT_CATEGORIES];
+const DEFAULT_ALL_VISIBLE_COUNT = 6;
 
 interface ProductCatalogProps {
   onSelectProduct: (product: Product) => void;
@@ -15,13 +16,24 @@ interface ProductCatalogProps {
 
 export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<FilterTab>('Semua');
+  const [showAllProducts, setShowAllProducts] = useState(false);
 
-  const filteredProducts = useMemo(() => {
+  const categoryProducts = useMemo(() => {
     if (activeCategory === 'Semua') {
       return products;
     }
     return products.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
+
+  const visibleProducts = useMemo(() => {
+    if (activeCategory === 'Semua' && !showAllProducts) {
+      return categoryProducts.slice(0, DEFAULT_ALL_VISIBLE_COUNT);
+    }
+    return categoryProducts;
+  }, [activeCategory, categoryProducts, showAllProducts]);
+
+  const canToggleAll =
+    activeCategory === 'Semua' && categoryProducts.length > DEFAULT_ALL_VISIBLE_COUNT;
 
   return (
     <section id="katalog" className="bg-brand-surface py-14 sm:py-20">
@@ -70,38 +82,48 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
           </div>
         </div>
 
-        {/* Grid Kartu Produk (Tanpa Harga & Tanpa Keranjang) */}
+        {/* Grid Kartu Produk (6 produk default di tab Semua, tombol aksi sejajar) */}
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((product) => {
+          {visibleProducts.map((product) => {
             const waUrl = buildProductWhatsAppUrl(product.name, product.dimensions);
+            const angleCount = product.galleryImages?.length ?? 1;
 
             return (
               <article
                 key={product.id}
-                className="group bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft hover:border-brand-royal/30 transition-all flex flex-col overflow-hidden"
+                className="group bg-white rounded-2xl border border-slate-200/90 shadow-card hover:shadow-soft hover:border-brand-royal/30 transition-all flex flex-col h-full overflow-hidden"
               >
                 {/* Foto Rasio Seragam 4:3 */}
                 <button
                   type="button"
                   onClick={() => onSelectProduct(product)}
                   aria-label={`Lihat detail ${product.name}`}
-                  className="relative aspect-[4/3] w-full bg-brand-surface overflow-hidden text-left"
+                  className="relative aspect-[4/3] w-full bg-white border-b border-slate-100 pt-12 px-4 pb-3 overflow-hidden text-left shrink-0"
                 >
                   <img
                     src={product.imageUrl}
                     alt={`${product.name} - ${product.category} TR Alumunium`}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
 
-                  <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm border border-slate-200 text-xs font-bold text-brand-navy shadow-sm">
-                      {product.category}
-                    </span>
-                    {product.isFeatured && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-accent text-white text-xs font-bold shadow-sm">
-                        <Sparkles className="w-3 h-3" />
-                        <span>Favorit</span>
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="px-2.5 py-1 rounded-lg bg-brand-surface border border-slate-200 text-xs font-bold text-brand-navy">
+                        {product.category}
+                      </span>
+                      {product.isFeatured && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-accent text-white text-xs font-bold shadow-sm">
+                          <Sparkles className="w-3 h-3" />
+                          <span>Favorit</span>
+                        </span>
+                      )}
+                    </div>
+
+                    {angleCount > 1 && (
+                      <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-brand-royal/10 text-brand-navy text-[11px] font-bold shrink-0">
+                        <Images className="w-3 h-3 text-brand-royal" />
+                        <span>{angleCount} Sudut</span>
                       </span>
                     )}
                   </div>
@@ -124,11 +146,11 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
                     <span>{product.dimensions}</span>
                   </div>
 
-                  <p className="mt-2.5 text-[15px] text-brand-muted leading-relaxed line-clamp-2">
+                  <p className="mt-2.5 text-[15px] text-brand-muted leading-relaxed line-clamp-2 min-h-[48px]">
                     {product.shortDescription}
                   </p>
 
-                  {/* Tombol Aksi */}
+                  {/* Tombol Aksi (Sejajar di Bawah Setiap Kartu) */}
                   <div className="mt-auto pt-5 flex flex-col sm:flex-row gap-2.5">
                     <button
                       type="button"
@@ -154,6 +176,29 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
             );
           })}
         </div>
+
+        {/* Tombol Lihat Semua Produk (10) / Tampilkan Lebih Sedikit */}
+        {canToggleAll && (
+          <div className="mt-9 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllProducts((prev) => !prev)}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-xl bg-white border-2 border-brand-navy/20 hover:border-brand-royal text-brand-navy hover:text-brand-royal font-bold text-[15px] shadow-sm transition-colors"
+            >
+              {showAllProducts ? (
+                <>
+                  <span>Tampilkan Lebih Sedikit</span>
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  <span>Lihat Semua Produk ({categoryProducts.length})</span>
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

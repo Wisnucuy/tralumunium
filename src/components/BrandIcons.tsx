@@ -1,4 +1,35 @@
+import { useState } from 'react';
 import { Star } from 'lucide-react';
+import logoFallbackImg from '../assets/logo-tr-alumunium.svg';
+import { resolveBrandLogo } from '../lib/productImages';
+
+const FALLBACK_LOGO = resolveBrandLogo(logoFallbackImg);
+const BRAND_LOGO_PATH = '/images/logo-tr.png';
+
+interface BrandLogoProps {
+  className?: string;
+}
+
+/**
+ * Menampilkan logo resmi TR Alumunium dari /images/logo-tr.png dengan pemangkasan
+ * margin putih berlebih (object-cover) agar grafis & tulisan logo terlihat besar dan jelas.
+ */
+export function BrandLogo({ className = '' }: BrandLogoProps) {
+  const [useFallback, setUseFallback] = useState(false);
+
+  return (
+    <span className={`inline-flex items-center justify-center overflow-hidden ${className}`}>
+      <img
+        src={useFallback ? FALLBACK_LOGO : BRAND_LOGO_PATH}
+        alt="Logo TR Alumunium"
+        onError={() => setUseFallback(true)}
+        className={`w-full h-full ${
+          useFallback ? 'object-contain p-1' : 'object-cover object-center'
+        }`}
+      />
+    </span>
+  );
+}
 
 interface IconProps {
   className?: string;

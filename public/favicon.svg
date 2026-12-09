@@ -1,7 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0A3D82"/>
-  <rect x="8" y="8" width="48" height="48" rx="10" stroke="#0077D9" stroke-width="2.5"/>
-  <path d="M16 20H34V25H27.5V45H22.5V25H16V20Z" fill="#FFFFFF"/>
-  <path d="M35 20H44.5C48.6 20 51 22.4 51 26.2C51 29.1 49.4 31.1 46.8 32L51.5 45H46.1L42 32.8H39.8V45H35V20ZM39.8 24.4V28.8H43.9C45.4 28.8 46.2 27.9 46.2 26.6C46.2 25.3 45.4 24.4 43.9 24.4H39.8Z" fill="#FFFFFF"/>
-  <rect x="16" y="48" width="35" height="3.5" rx="1.75" fill="#F97316"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Latar putih bersih agar logo TR Alumunium tajam di tab browser terang maupun gelap -->
+  <rect width="128" height="128" rx="24" fill="#FFFFFF"/>
+  <g transform="translate(6 38) scale(0.252)">
+    <path d="M12 52H140L110 82H76V196H44V82H12V52Z" fill="#1B437A"/>
+    <path d="M110 98L154 52H200C226 52 242 68 242 93C242 114 228 128 207 134L244 196H209L175 137H144V196H110V98ZM144 82V111H192C203 111 210 105 210 96C210 87 203 82 192 82H144Z" fill="#1B437A"/>
+    <path d="M239 74L336 6L378 36V19H406V56L448 86L438 100L336 27L249 88L239 74Z" fill="#2C82C9"/>
+    <rect x="319" y="54" width="11" height="11" fill="#2C82C9"/>
+    <rect x="334" y="54" width="11" height="11" fill="#2C82C9"/>
+    <rect x="319" y="69" width="11" height="11" fill="#2C82C9"/>
+    <rect x="334" y="69" width="11" height="11" fill="#2C82C9"/>
+    <path d="M250 96L282 70V176H250V96Z" fill="#2C82C9"/>
+    <rect x="258" y="102" width="17" height="27" fill="#FFFFFF"/>
+    <path d="M286 70L318 96V176H286V70Z" fill="#2C82C9"/>
+    <rect x="293" y="102" width="17" height="27" fill="#FFFFFF"/>
+    <rect x="330" y="99" width="84" height="75" stroke="#EB8126" stroke-width="5" fill="#FFFFFF"/>
+    <rect x="337" y="106" width="33" height="61" fill="#EB8126"/>
+    <rect x="374" y="106" width="33" height="61" fill="#EB8126"/>
+    <rect x="364" y="139" width="3.5" height="13" rx="1.5" fill="#FFFFFF"/>
+    <rect x="376.5" y="139" width="3.5" height="13" rx="1.5" fill="#FFFFFF"/>
+    <path d="M244 184H442V196H251L244 184Z" fill="#2C82C9"/>
+  </g>
 </svg>

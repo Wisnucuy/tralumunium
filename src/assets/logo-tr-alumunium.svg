@@ -1,7 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0A3D82"/>
-  <rect x="7" y="7" width="50" height="50" rx="10" stroke="#0077D9" stroke-width="2.5"/>
-  <path d="M16 19H34V24.5H27.5V44H22.5V24.5H16V19Z" fill="#FFFFFF"/>
-  <path d="M35 19H44.5C48.6 19 51 21.4 51 25.2C51 28.1 49.4 30.1 46.8 31L51.5 44H46.1L42 31.8H39.8V44H35V19ZM39.8 23.4V27.8H43.9C45.4 27.8 46.2 26.9 46.2 25.6C46.2 24.3 45.4 23.4 43.9 23.4H39.8Z" fill="#FFFFFF"/>
-  <rect x="16" y="47.5" width="35" height="3.5" rx="1.75" fill="#F97316"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 210" fill="none">
+  <!-- Huruf T (Navy #1B437A) dengan potongan miring paralel ke R -->
+  <path
+    d="M12 52H140L110 82H76V196H44V82H12V52Z"
+    fill="#1B437A"
+  />
+
+  <!-- Huruf R (Navy #1B437A) dengan kaki bawah terpisah oleh garis miring -->
+  <path
+    d="M110 98L154 52H200C226 52 242 68 242 93C242 114 228 128 207 134L244 196H209L175 137H144V196H110V98ZM144 82V111H192C203 111 210 105 210 96C210 87 203 82 192 82H144Z"
+    fill="#1B437A"
+  />
+
+  <!-- Atap rumah & cerobong (Royal Blue #2C82C9) -->
+  <path
+    d="M239 74L336 6L378 36V19H406V56L448 86L438 100L336 27L249 88L239 74Z"
+    fill="#2C82C9"
+  />
+
+  <!-- Jendela kecil 4 kotak di loteng -->
+  <rect x="319" y="54" width="11" height="11" fill="#2C82C9"/>
+  <rect x="334" y="54" width="11" height="11" fill="#2C82C9"/>
+  <rect x="319" y="69" width="11" height="11" fill="#2C82C9"/>
+  <rect x="334" y="69" width="11" height="11" fill="#2C82C9"/>
+
+  <!-- Pintu tinggi kiri berdaun dua warna biru dengan panel kaca putih -->
+  <path
+    d="M250 96L282 70V176H250V96Z"
+    fill="#2C82C9"
+  />
+  <rect x="258" y="102" width="17" height="27" fill="#FFFFFF"/>
+
+  <path
+    d="M286 70L318 96V176H286V70Z"
+    fill="#2C82C9"
+  />
+  <rect x="293" y="102" width="17" height="27" fill="#FFFFFF"/>
+
+  <!-- Lemari / jendela 2 pintu kanan berbingkai oranye (#EB8126) -->
+  <rect x="330" y="99" width="84" height="75" stroke="#EB8126" stroke-width="5" fill="#FFFFFF"/>
+  <rect x="337" y="106" width="33" height="61" fill="#EB8126"/>
+  <rect x="374" y="106" width="33" height="61" fill="#EB8126"/>
+  <!-- Gagang putih di tengah -->
+  <rect x="364" y="139" width="3.5" height="13" rx="1.5" fill="#FFFFFF"/>
+  <rect x="376.5" y="139" width="3.5" height="13" rx="1.5" fill="#FFFFFF"/>
+
+  <!-- Garis dasar rumah biru -->
+  <path
+    d="M244 184H442V196H251L244 184Z"
+    fill="#2C82C9"
+  />
 </svg>

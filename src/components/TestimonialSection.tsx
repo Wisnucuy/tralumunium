@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Quote } from 'lucide-react';
+import { AlertCircle, ChevronDown, RefreshCw } from 'lucide-react';
 import type { Testimonial } from '../types';
 import { StarRatingDisplay } from './BrandIcons';
 import { TestimonialForm } from './TestimonialForm';
@@ -24,6 +24,8 @@ interface TestimonialSectionProps {
   averageRating: number;
   totalReviews: number;
   isLoading: boolean;
+  errorMessage: string | null;
+  onRetry: () => void;
   onTestimonialCreated: (newTestimonial: Testimonial) => void;
 }
 
@@ -32,6 +34,8 @@ export function TestimonialSection({
   averageRating,
   totalReviews,
   isLoading,
+  errorMessage,
+  onRetry,
   onTestimonialCreated,
 }: TestimonialSectionProps) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
@@ -42,14 +46,9 @@ export function TestimonialSection({
   return (
     <section id="testimoni" className="bg-brand-surface py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Seksi + Ringkasan Rating */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-brand-accent text-xs sm:text-sm font-bold uppercase tracking-wider">
-              <Quote className="w-4 h-4" />
-              <span>Testimoni &amp; Ulasan</span>
-            </div>
-            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-ink tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-ink tracking-tight">
               Kata Pelanggan TR Alumunium
             </h2>
             <p className="mt-3 text-[15px] sm:text-base text-brand-muted leading-relaxed">
@@ -58,7 +57,7 @@ export function TestimonialSection({
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-white border border-slate-200 shrink-0 shadow-sm">
+          <div className="inline-flex items-center gap-4 px-5 py-3.5 rounded-xl bg-white border border-slate-200 shrink-0">
             {totalReviews > 0 ? (
               <>
                 <div>
@@ -73,37 +72,58 @@ export function TestimonialSection({
                 <StarRatingDisplay rating={averageRating} size="md" />
               </>
             ) : (
-              <>
-                <div>
-                  <p className="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">
-                    Belum Ada Ulasan
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-brand-muted">
-                    Menunggu ulasan pelanggan pertama
-                  </p>
-                </div>
-                <StarRatingDisplay rating={0} size="md" />
-              </>
+              <div>
+                <p className="text-base sm:text-lg font-extrabold text-brand-navy leading-snug">
+                  Belum Ada Ulasan
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-brand-muted">
+                  Menunggu ulasan pelanggan pertama
+                </p>
+              </div>
             )}
           </div>
         </div>
 
-        {/* Tata Letak: Daftar Kartu Ulasan + Form Tambah Ulasan */}
         <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Kolom Daftar Ulasan */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-5">
             {isLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[1, 2, 3, 4].map((skeleton) => (
-                  <div
-                    key={skeleton}
-                    className="h-44 rounded-2xl bg-white border border-slate-200 animate-pulse p-5"
-                  />
-                ))}
+              <div role="status" aria-live="polite" className="space-y-4">
+                <p className="text-sm font-medium text-brand-muted">
+                  Memuat ulasan pelanggan...
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[1, 2, 3, 4].map((skeleton) => (
+                    <div
+                      key={skeleton}
+                      className="h-44 rounded-xl bg-white border border-slate-200 animate-pulse motion-reduce:animate-none p-5"
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : errorMessage ? (
+              <div
+                role="alert"
+                className="rounded-xl bg-white border border-red-200 p-6 sm:p-8 text-center space-y-3"
+              >
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-50 text-red-700">
+                  <AlertCircle className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <p className="text-base font-bold text-brand-ink">Gagal Memuat Ulasan</p>
+                <p className="text-sm text-brand-muted max-w-md mx-auto">{errorMessage}</p>
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-brand-navy hover:bg-brand-royalText text-white font-bold text-sm transition-colors"
+                >
+                  <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                  <span>Coba Muat Ulang</span>
+                </button>
               </div>
             ) : testimonials.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center">
-                <p className="text-base font-bold text-brand-ink">Belum ada ulasan yang ditampilkan.</p>
+              <div className="rounded-xl bg-white border border-slate-200 p-8 text-center">
+                <p className="text-base font-bold text-brand-ink">
+                  Belum ada ulasan yang ditampilkan.
+                </p>
                 <p className="mt-1 text-sm text-brand-muted">
                   Jadilah pelanggan pertama yang membagikan pengalaman Anda melalui formulir di
                   samping.
@@ -115,7 +135,7 @@ export function TestimonialSection({
                   {visibleTestimonials.map((item) => (
                     <article
                       key={item.id}
-                      className="rounded-2xl bg-white border border-slate-200/90 shadow-card p-5 flex flex-col justify-between gap-4"
+                      className="rounded-xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3">
@@ -124,7 +144,7 @@ export function TestimonialSection({
                               {item.customer_name}
                             </h3>
                             {item.product_purchased && (
-                              <p className="mt-0.5 text-xs font-bold text-brand-royal">
+                              <p className="mt-0.5 text-xs font-bold text-brand-royalText">
                                 {item.product_purchased}
                               </p>
                             )}
@@ -137,7 +157,7 @@ export function TestimonialSection({
                         </p>
                       </div>
 
-                      <p className="text-xs font-medium text-slate-400">
+                      <p className="text-xs font-medium text-brand-muted">
                         {formatTestimonialDate(item.created_at)}
                       </p>
                     </article>
@@ -149,10 +169,10 @@ export function TestimonialSection({
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-xl border border-brand-navy/25 bg-white hover:bg-brand-surface text-brand-navy font-bold text-sm transition-colors"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-lg border border-brand-navy/25 bg-white hover:bg-brand-surface text-brand-navy font-bold text-sm transition-colors"
                     >
                       <span>Lihat Ulasan Lainnya ({remainingCount} lagi)</span>
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 )}
@@ -160,7 +180,6 @@ export function TestimonialSection({
             )}
           </div>
 
-          {/* Kolom Form Kirim Testimoni Tanpa Login */}
           <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
             <TestimonialForm onTestimonialCreated={onTestimonialCreated} />
           </div>

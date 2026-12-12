@@ -16,14 +16,67 @@
     line-height: 1.6;
   }
 
-  /* Offset anchor scroll so sticky navbar does not cover section headings */
+  /* Offset scroll agar sticky navbar tidak menutupi judul seksi */
   section[id] {
     scroll-margin-top: 92px;
   }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  [role='radio'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #005ba8;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #0a3d82;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
 }
 
 @layer utilities {
-  /* Hide horizontal scrollbar on mobile category tabs while keeping smooth touch scroll */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

@@ -7,10 +7,12 @@ export default {
         brand: {
           navy: '#0A3D82',
           royal: '#0077D9',
-          accent: '#F97316',
-          accentHover: '#EA580C',
-          whatsapp: '#16A34A',
-          whatsappHover: '#15803D',
+          royalText: '#005BA8',
+          accent: '#C2410C',
+          accentHover: '#9A3412',
+          accentLine: '#F97316',
+          whatsapp: '#15803D',
+          whatsappHover: '#166534',
           gold: '#FACC15',
           surface: '#F8FAFC',
           ink: '#0F172A',
@@ -19,10 +21,6 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-      },
-      boxShadow: {
-        soft: '0 8px 30px rgba(10, 61, 130, 0.08)',
-        card: '0 4px 20px rgba(15, 23, 42, 0.06)',
       },
     },
   },

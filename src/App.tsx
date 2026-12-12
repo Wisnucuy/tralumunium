@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { CustomOrderBanner } from './components/CustomOrderBanner';
-import { CustomerGallery } from './components/CustomerGallery';
 import { FaqAccordion } from './components/FaqAccordion';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
@@ -19,27 +18,32 @@ export function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
+  const [testimonialError, setTestimonialError] = useState<string | null>(null);
+  const isMountedRef = useRef(true);
 
   useEffect(() => {
-    let isMounted = true;
-
-    const loadTestimonials = async () => {
-      setIsLoadingTestimonials(true);
-      const result = await fetchTestimonials();
-      if (isMounted) {
-        setTestimonials(result.items);
-        setIsLoadingTestimonials(false);
-      }
-    };
-
-    void loadTestimonials();
-
+    isMountedRef.current = true;
     return () => {
-      isMounted = false;
+      isMountedRef.current = false;
     };
   }, []);
 
+  const loadTestimonials = useCallback(async () => {
+    setIsLoadingTestimonials(true);
+    setTestimonialError(null);
+    const result = await fetchTestimonials();
+    if (!isMountedRef.current) return;
+    setTestimonials(result.items);
+    setTestimonialError(result.errorMessage);
+    setIsLoadingTestimonials(false);
+  }, []);
+
+  useEffect(() => {
+    void loadTestimonials();
+  }, [loadTestimonials]);
+
   const handleTestimonialCreated = useCallback((newTestimonial: Testimonial) => {
+    setTestimonialError(null);
     setTestimonials((prev) => [newTestimonial, ...prev]);
   }, []);
 
@@ -56,9 +60,13 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-brand-ink">
+      <a href="#main-content" className="skip-link">
+        Lewati ke konten utama
+      </a>
+
       <Navbar />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Hero
           averageRating={averageRating}
           totalReviews={totalReviews}
@@ -67,7 +75,6 @@ export function App() {
         <ValueProposition />
         <ProductCatalog onSelectProduct={setSelectedProduct} />
         <CustomOrderBanner />
-        <CustomerGallery />
         <AboutSection />
         <HowToOrder />
         <FaqAccordion />
@@ -76,6 +83,8 @@ export function App() {
           averageRating={averageRating}
           totalReviews={totalReviews}
           isLoading={isLoadingTestimonials}
+          errorMessage={testimonialError}
+          onRetry={loadTestimonials}
           onTestimonialCreated={handleTestimonialCreated}
         />
       </main>

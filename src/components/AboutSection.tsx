@@ -33,13 +33,7 @@ export function AboutSection() {
     <section id="tentang-kami" className="bg-white py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Profil Bengkel */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 text-brand-accent text-xs sm:text-sm font-bold uppercase tracking-wider">
-              <span className="w-7 h-0.5 bg-brand-accent rounded-full" />
-              <span>Tentang Kami</span>
-            </div>
-
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-ink tracking-tight leading-snug">
               Spesialis Alumunium Terpercaya Warga Rantau Rasau
             </h2>
@@ -59,9 +53,9 @@ export function AboutSection() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              <div className="rounded-2xl bg-brand-surface border border-slate-200 p-4">
+              <div className="rounded-xl bg-brand-surface border border-slate-200 p-4">
                 <div className="flex items-center gap-2 text-brand-navy font-bold text-sm">
-                  <ShieldCheck className="w-4 h-4 text-brand-royal shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-brand-royalText shrink-0" aria-hidden="true" />
                   <span>Garansi Kerapian Rakit</span>
                 </div>
                 <p className="mt-1.5 text-sm text-brand-muted leading-relaxed">
@@ -69,9 +63,9 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-brand-surface border border-slate-200 p-4">
+              <div className="rounded-xl bg-brand-surface border border-slate-200 p-4">
                 <div className="flex items-center gap-2 text-brand-navy font-bold text-sm">
-                  <Clock className="w-4 h-4 text-brand-accent shrink-0" />
+                  <Clock className="w-4 h-4 text-brand-accent shrink-0" aria-hidden="true" />
                   <span>Komunikasi Langsung</span>
                 </div>
                 <p className="mt-1.5 text-sm text-brand-muted leading-relaxed">
@@ -81,29 +75,24 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Blok Informasi Lokasi Teks Bersih (Tanpa Embed Google Maps) */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-brand-surface border border-slate-200/90 p-6 sm:p-8 shadow-card space-y-6">
+            <div className="rounded-xl bg-brand-surface border border-slate-200 p-6 sm:p-8 space-y-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-bold">
-                  <MapPin className="w-3.5 h-3.5 text-brand-accent" />
-                  <span>Lokasi Rumah &amp; Kontak Resmi</span>
-                </span>
-                <h3 className="mt-3 text-xl font-extrabold text-brand-ink">
-                  Kunjungi atau Hubungi Kami
+                <h3 className="text-xl font-extrabold text-brand-ink">
+                  Alamat Rumah &amp; Kontak Resmi
                 </h3>
+                <p className="mt-1 text-sm text-brand-muted">
+                  Silakan datang langsung atau hubungi kami untuk diskusi ukuran dan model.
+                </p>
               </div>
 
-              {/* Alamat Teks + Tombol Salin Alamat */}
-              <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3">
+              <div className="rounded-lg bg-white border border-slate-200 p-4 sm:p-5 space-y-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-royal/10 text-brand-royal flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-brand-surface border border-slate-200 text-brand-royalText flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">
-                      Alamat Rumah
-                    </p>
+                    <p className="text-xs font-bold text-brand-muted">Alamat Rumah</p>
                     <p className="mt-0.5 text-base font-extrabold text-brand-ink">
                       {siteConfig.address}
                     </p>
@@ -113,32 +102,30 @@ export function AboutSection() {
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 rounded-xl border border-brand-royal/30 bg-brand-royal/5 hover:bg-brand-royal/10 text-brand-navy font-bold text-sm transition-colors"
+                  aria-live="polite"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 rounded-lg border border-slate-300 bg-brand-surface hover:bg-slate-100 text-brand-navy font-bold text-sm transition-colors"
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-4 h-4 text-brand-whatsapp" />
+                      <Check className="w-4 h-4 text-brand-whatsapp" aria-hidden="true" />
                       <span className="text-brand-whatsapp">Alamat Disalin!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4" aria-hidden="true" />
                       <span>Salin Alamat</span>
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Jam Operasional */}
-              <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5">
+              <div className="rounded-lg bg-white border border-slate-200 p-4 sm:p-5">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-lg bg-brand-surface border border-slate-200 text-brand-accent flex items-center justify-center shrink-0">
+                    <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-brand-muted">
-                      Jam Operasional
-                    </p>
+                    <p className="text-xs font-bold text-brand-muted">Jam Operasional</p>
                     <ul className="mt-1 space-y-1 text-sm sm:text-[15px] font-medium text-brand-ink">
                       {siteConfig.operatingHours.map((schedule) => (
                         <li key={schedule}>{schedule}</li>
@@ -148,13 +135,12 @@ export function AboutSection() {
                 </div>
               </div>
 
-              {/* Tautan Sosial Media & WhatsApp Resmi */}
               <div className="pt-1 flex flex-wrap gap-2.5">
                 <a
                   href={buildGeneralConsultationWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-sm transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>{siteConfig.whatsappDisplay}</span>
@@ -164,9 +150,9 @@ export function AboutSection() {
                   href={siteConfig.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white border border-slate-200 hover:border-brand-royal/50 text-brand-navy font-bold text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-white border border-slate-200 hover:border-brand-royalText text-brand-navy font-bold text-sm transition-colors"
                 >
-                  <FacebookIcon className="w-4 h-4 text-brand-royal" />
+                  <FacebookIcon className="w-4 h-4 text-brand-royalText" />
                   <span>{siteConfig.facebookHandle}</span>
                 </a>
 
@@ -174,7 +160,7 @@ export function AboutSection() {
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white border border-slate-200 hover:border-brand-accent/50 text-brand-navy font-bold text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-white border border-slate-200 hover:border-brand-accent text-brand-navy font-bold text-sm transition-colors"
                 >
                   <InstagramIcon className="w-4 h-4 text-brand-accent" />
                   <span>{siteConfig.instagramHandle}</span>

@@ -81,7 +81,7 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
     setErrorMessage(null);
     setSuccessMessage(null);
 
-    // 1. Cek honeypot anti-bot: gagalkan diam-diam tanpa memanggil Supabase
+    // Gagalkan diam-diam tanpa memanggil Supabase saat bot mengisi honeypot
     if (honeypot.trim().length > 0) {
       setCustomerName('');
       setProductPurchased('');
@@ -92,7 +92,6 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
       return;
     }
 
-    // 2. Cek cooldown 5 menit di localStorage
     const remaining = getRemainingCooldownMs();
     if (remaining > 0) {
       setCooldownMs(remaining);
@@ -102,7 +101,6 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
       return;
     }
 
-    // 3. Validasi client-side sesuai skema database Supabase
     const trimmedName = customerName.trim();
     const trimmedComment = comment.trim();
 
@@ -154,7 +152,7 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
   };
 
   return (
-    <div className="rounded-3xl bg-white border border-slate-200 shadow-card p-6 sm:p-7">
+    <div className="rounded-xl bg-white border border-slate-200 p-6 sm:p-7">
       <div>
         <h3 className="text-xl font-extrabold text-brand-ink">Tulis Ulasan Anda</h3>
         <p className="mt-1.5 text-sm text-brand-muted leading-relaxed">
@@ -163,7 +161,6 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-        {/* Field Honeypot Tersembunyi via CSS */}
         <div aria-hidden="true" className="sr-only">
           <label htmlFor="company_website">Website</label>
           <input
@@ -177,7 +174,6 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
           />
         </div>
 
-        {/* Input Nama */}
         <div>
           <label htmlFor="customer_name" className="block text-sm font-bold text-brand-ink mb-1.5">
             Nama Lengkap / Panggilan <span className="text-brand-accent">*</span>
@@ -189,14 +185,13 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
             required
             minLength={2}
             maxLength={60}
-            placeholder="Contoh: Ibu Suryani / Pak Hendra"
+            placeholder="Masukkan nama Anda"
             value={customerName}
             onChange={(event) => setCustomerName(event.target.value)}
-            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-royal/30 focus:border-brand-royal"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-500 focus:border-brand-royalText"
           />
         </div>
 
-        {/* Dropdown Produk yang Dipesan (Opsional) */}
         <div>
           <label
             htmlFor="product_purchased"
@@ -209,7 +204,7 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
             name="product_purchased"
             value={productPurchased}
             onChange={(event) => setProductPurchased(event.target.value)}
-            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-[15px] text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-royal/30 focus:border-brand-royal"
+            className="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-[15px] text-brand-ink focus:border-brand-royalText"
           >
             <option value="">-- Pilih produk (opsional) --</option>
             {products.map((product) => (
@@ -221,7 +216,6 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
           </select>
         </div>
 
-        {/* Pemilih Rating Bintang 1-5 */}
         <div>
           <span className="block text-sm font-bold text-brand-ink mb-1.5">
             Rating Kepuasan <span className="text-brand-accent">*</span>
@@ -244,13 +238,13 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
                     aria-label={`${starValue} bintang - ${RATING_LABELS[starValue]}`}
                     onMouseEnter={() => setHoveredRating(starValue)}
                     onClick={() => setRating(starValue)}
-                    className="inline-flex items-center justify-center min-h-[44px] min-w-[40px] rounded-lg hover:bg-amber-50 transition-colors"
+                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg hover:bg-amber-50 transition-colors"
                   >
                     <Star
                       className={`w-7 h-7 transition-colors ${
                         isActive
-                          ? 'fill-brand-gold text-brand-gold'
-                          : 'fill-slate-100 text-slate-300'
+                          ? 'fill-brand-gold text-amber-700'
+                          : 'fill-slate-100 text-slate-500'
                       }`}
                     />
                   </button>
@@ -258,12 +252,11 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
               })}
             </div>
             <span className="text-sm font-semibold text-brand-navy">
-              {rating}/5 — {RATING_LABELS[activeRating]}
+              {rating}/5: {RATING_LABELS[activeRating]}
             </span>
           </div>
         </div>
 
-        {/* Textarea Komentar Singkat */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label htmlFor="comment" className="block text-sm font-bold text-brand-ink">
@@ -271,7 +264,7 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
             </label>
             <span
               className={`text-xs font-medium ${
-                trimmedCommentLength > 500 ? 'text-red-600' : 'text-brand-muted'
+                trimmedCommentLength > 500 ? 'text-red-700' : 'text-brand-muted'
               }`}
             >
               {trimmedCommentLength}/500
@@ -284,21 +277,20 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
             required
             minLength={10}
             maxLength={500}
-            placeholder="Ceritakan kerapian hasil, ketahanan bahan, atau pelayanan pengiriman kami..."
+            placeholder="Ceritakan pengalaman Anda dengan hasil rakit atau pelayanan kami"
             value={comment}
             onChange={(event) => setComment(event.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-royal/30 focus:border-brand-royal resize-y"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-500 focus:border-brand-royalText resize-y"
           />
           <p className="mt-1 text-xs text-brand-muted">Minimal 10 karakter.</p>
         </div>
 
-        {/* Notifikasi Error / Sukses / Cooldown */}
         {errorMessage && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 p-3.5 text-sm text-red-700"
+            className="flex items-start gap-2.5 rounded-lg bg-red-50 border border-red-200 p-3.5 text-sm text-red-700"
           >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -306,9 +298,12 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
         {successMessage && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-800"
+            className="flex items-start gap-2.5 rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-800"
           >
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-brand-whatsapp" />
+            <CheckCircle2
+              className="w-4 h-4 shrink-0 mt-0.5 text-brand-whatsapp"
+              aria-hidden="true"
+            />
             <span>{successMessage}</span>
           </div>
         )}
@@ -323,16 +318,16 @@ export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) 
         <button
           type="submit"
           disabled={isSubmitting || cooldownMs > 0}
-          className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-5 rounded-xl bg-brand-accent hover:bg-brand-accentHover disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-sm transition-colors"
+          className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full px-5 rounded-lg bg-brand-accent hover:bg-brand-accentHover disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-base transition-colors"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="w-5 h-5 animate-spin" />
+              <Loader2 className="w-5 h-5 animate-spin motion-reduce:animate-none" />
               <span>Mengirim...</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
+              <Send className="w-4 h-4" aria-hidden="true" />
               <span>Kirim Testimoni</span>
             </>
           )}

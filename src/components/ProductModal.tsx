@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { CheckCircle2, Ruler, Sparkles, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, Ruler, X } from 'lucide-react';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
 import type { Product, ProductGalleryImage } from '../types';
 import { WhatsAppIcon } from './BrandIcons';
@@ -9,8 +9,13 @@ interface ProductModalProps {
   onClose: () => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ProductModal({ product, onClose }: ProductModalProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setActiveImageIndex(0);
@@ -19,9 +24,31 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   useEffect(() => {
     if (!product) return;
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -32,6 +59,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
   }, [product, onClose]);
 
@@ -54,45 +84,46 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white shadow-2xl border border-slate-200"
+        ref={dialogRef}
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-slate-200"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Tombol Tutup */}
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Tutup detail produk"
-          className="sticky top-3 float-right mr-3 mt-3 z-10 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full bg-white/95 border border-slate-200 text-brand-ink hover:bg-slate-100 shadow-sm transition-colors"
+          className="sticky top-3 float-right mr-3 mt-3 z-10 inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg bg-white border border-slate-200 text-brand-ink hover:bg-brand-surface transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          {/* Foto Besar Produk + Multi-Sudut Thumbnail Switcher */}
           <div className="md:col-span-5 bg-brand-surface p-4 sm:p-6 flex flex-col justify-center border-b md:border-b-0 md:border-r border-slate-200">
-            <div className="relative rounded-2xl bg-white border border-slate-200/80 p-3">
+            <div className="relative rounded-lg bg-white border border-slate-200 p-3">
               {hasMultipleAngles && (
-                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-brand-navy/90 text-white text-[11px] font-bold">
+                <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-brand-navy text-white text-[11px] font-bold">
                   {activeImage.label}
                 </span>
               )}
               <img
                 src={activeImage.url}
                 alt={`${product.name} - ${activeImage.label}`}
+                width={800}
+                height={600}
                 onError={(event) => {
                   if (event.currentTarget.src !== product.imageUrl) {
                     event.currentTarget.src = product.imageUrl;
                   }
                 }}
-                className="w-full aspect-[4/3] md:aspect-square object-contain rounded-xl bg-white"
+                className="w-full aspect-[4/3] md:aspect-square object-contain rounded-lg bg-white"
               />
             </div>
 
-            {/* Thumbnail Switcher & Tab Sudut (hanya jika foto > 1) */}
             {hasMultipleAngles && (
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {images.map((angle, index) => {
@@ -103,21 +134,23 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                       type="button"
                       onClick={() => setActiveImageIndex(index)}
                       aria-pressed={isActive}
-                      className={`rounded-xl p-1.5 border text-center transition-all flex flex-col items-center gap-1 ${
+                      className={`rounded-lg p-1.5 border text-center transition-colors flex flex-col items-center gap-1 ${
                         isActive
-                          ? 'border-brand-royal bg-brand-royal/5 ring-2 ring-brand-royal/20 text-brand-navy'
-                          : 'border-slate-200 bg-white text-brand-muted hover:border-brand-royal/40'
+                          ? 'border-brand-royalText bg-white ring-1 ring-brand-royalText text-brand-navy'
+                          : 'border-slate-200 bg-white text-brand-muted hover:border-brand-royalText/50'
                       }`}
                     >
                       <img
                         src={angle.url}
                         alt={`${product.name} - ${angle.label}`}
+                        width={800}
+                        height={600}
                         onError={(event) => {
                           if (event.currentTarget.src !== product.imageUrl) {
                             event.currentTarget.src = product.imageUrl;
                           }
                         }}
-                        className="w-full aspect-[4/3] object-contain rounded-lg bg-white"
+                        className="w-full aspect-[4/3] object-contain rounded-md bg-white"
                       />
                       <span className="text-[11px] font-bold leading-tight">{angle.label}</span>
                     </button>
@@ -127,17 +160,15 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             )}
           </div>
 
-          {/* Detail & CTA */}
           <div className="md:col-span-7 p-5 sm:p-7 space-y-5">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-lg bg-brand-royal/10 text-brand-navy text-xs font-bold">
+                <span className="px-3 py-1 rounded-md bg-brand-surface border border-slate-200 text-brand-navy text-xs font-bold">
                   {product.category}
                 </span>
                 {product.isFeatured && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-brand-accent/15 text-brand-accentHover text-xs font-bold">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Model Favorit</span>
+                  <span className="inline-flex items-center px-3 py-1 rounded-md bg-brand-accent text-white text-xs font-bold">
+                    Model Favorit
                   </span>
                 )}
               </div>
@@ -149,8 +180,8 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                 {product.name}
               </h3>
 
-              <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-surface border border-slate-200 text-sm font-bold text-brand-navy">
-                <Ruler className="w-4 h-4 text-brand-royal shrink-0" />
+              <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-slate-200 text-sm font-bold text-brand-navy">
+                <Ruler className="w-4 h-4 text-brand-royalText shrink-0" aria-hidden="true" />
                 <span>Dimensi Standar: {product.dimensions}</span>
               </div>
             </div>
@@ -159,35 +190,35 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
               {product.shortDescription}
             </p>
 
-            {/* Daftar Fitur & Material */}
             <div>
-              <h4 className="text-sm font-extrabold uppercase tracking-wider text-brand-navy">
+              <h4 className="text-sm font-extrabold text-brand-navy">
                 Fitur &amp; Spesifikasi Material
               </h4>
               <ul className="mt-2.5 space-y-2">
                 {product.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-[15px] text-brand-ink">
-                    <CheckCircle2 className="w-4 h-4 text-brand-whatsapp shrink-0 mt-1" />
+                    <CheckCircle2
+                      className="w-4 h-4 text-brand-whatsapp shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Catatan Ketersediaan Custom */}
-            <div className="rounded-2xl bg-sky-50/80 border border-brand-royal/20 p-4 text-sm text-brand-navy leading-relaxed">
+            <div className="rounded-lg bg-brand-surface border border-slate-200 p-4 text-sm text-brand-navy leading-relaxed">
               <strong className="font-bold">Tersedia Layanan Custom:</strong> Ukuran panjang/tinggi,
               jumlah pintu, pilihan kaca (bening/buram/cermin), warna list emas/silver/hitam,
               hingga tambahan kunci atau roda bisa disesuaikan dengan kebutuhan ruangan Anda.
             </div>
 
-            {/* CTA WhatsApp Otomatis */}
             <div className="pt-1 flex flex-col sm:flex-row gap-3">
               <a
                 href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base shadow-soft transition-colors flex-1 text-center"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base transition-colors flex-1 text-center"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>Tanya Harga / Pesan via WhatsApp</span>

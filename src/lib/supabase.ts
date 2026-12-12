@@ -20,6 +20,7 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
 export interface FetchTestimonialsResult {
   items: Testimonial[];
   usingFallback: boolean;
+  errorMessage: string | null;
 }
 
 export interface SubmitTestimonialPayload {
@@ -41,7 +42,7 @@ function clearLegacyLocalFallback(): void {
   try {
     window.localStorage.removeItem(LEGACY_FALLBACK_STORAGE_KEY);
   } catch {
-    // Abaikan jika browser membatasi akses localStorage
+    // Abaikan jika browser membatasi localStorage
   }
 }
 
@@ -65,7 +66,7 @@ function saveLocalFallbackAddition(item: Testimonial): void {
       JSON.stringify([item, ...existing].slice(0, 20)),
     );
   } catch {
-    // Abaikan jika browser membatasi akses localStorage
+    // Abaikan jika browser membatasi localStorage
   }
 }
 
@@ -77,9 +78,8 @@ function getMergedFallbackTestimonials(): Testimonial[] {
 }
 
 /**
- * Mengambil ulasan pelanggan terbaru dari Supabase.
- * Jika variabel .env Supabase belum dikonfigurasi atau terjadi gangguan koneksi,
- * sistem otomatis beralih ke data contoh (graceful fallback).
+ * Mengambil ulasan dari Supabase. Jika kredensial .env belum diisi, memakai data
+ * lokal tanpa galat; jika koneksi Supabase gagal, mengembalikan errorMessage untuk UI.
  */
 export async function fetchTestimonials(): Promise<FetchTestimonialsResult> {
   clearLegacyLocalFallback();
@@ -88,6 +88,7 @@ export async function fetchTestimonials(): Promise<FetchTestimonialsResult> {
     return {
       items: getMergedFallbackTestimonials(),
       usingFallback: true,
+      errorMessage: null,
     };
   }
 
@@ -105,19 +106,20 @@ export async function fetchTestimonials(): Promise<FetchTestimonialsResult> {
     return {
       items: (data ?? []) as Testimonial[],
       usingFallback: false,
+      errorMessage: null,
     };
   } catch (err) {
-    console.warn('Gagal memuat testimoni dari Supabase, menggunakan data fallback:', err);
+    console.warn('Gagal memuat testimoni dari Supabase:', err);
     return {
-      items: getMergedFallbackTestimonials(),
-      usingFallback: true,
+      items: [],
+      usingFallback: false,
+      errorMessage: 'Ulasan belum dapat dimuat dari server. Periksa koneksi lalu coba muat ulang.',
     };
   }
 }
 
 /**
  * Mengirim ulasan baru ke tabel public.testimonials tanpa login.
- * Dalam mode fallback (tanpa .env), ulasan tetap disimpan sementara di browser lokal.
  */
 export async function submitTestimonial(
   payload: SubmitTestimonialPayload,

@@ -8,13 +8,11 @@ const BRAND_LOGO_PATH = '/images/logo-tr.png';
 
 interface BrandLogoProps {
   className?: string;
+  width?: number;
+  height?: number;
 }
 
-/**
- * Menampilkan logo resmi TR Alumunium dari /images/logo-tr.png dengan pemangkasan
- * margin putih berlebih (object-cover) agar grafis & tulisan logo terlihat besar dan jelas.
- */
-export function BrandLogo({ className = '' }: BrandLogoProps) {
+export function BrandLogo({ className = '', width = 118, height = 64 }: BrandLogoProps) {
   const [useFallback, setUseFallback] = useState(false);
 
   return (
@@ -22,6 +20,8 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
       <img
         src={useFallback ? FALLBACK_LOGO : BRAND_LOGO_PATH}
         alt="Logo TR Alumunium"
+        width={width}
+        height={height}
         onError={() => setUseFallback(true)}
         className={`w-full h-full ${
           useFallback ? 'object-contain p-1' : 'object-cover object-center'
@@ -99,8 +99,11 @@ export function StarRatingDisplay({ rating, size = 'sm' }: StarRatingDisplayProp
         return (
           <Star
             key={starIndex}
+            aria-hidden="true"
             className={`${iconClass} ${
-              isFilled ? 'fill-brand-gold text-brand-gold' : 'fill-slate-200 text-slate-300'
+              isFilled
+                ? 'fill-brand-gold text-amber-700'
+                : 'fill-slate-100 text-slate-500'
             }`}
           />
         );

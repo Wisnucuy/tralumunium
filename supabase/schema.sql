@@ -1,7 +1,5 @@
--- =============================================================================
--- Skema Database & Row-Level Security (RLS) Testimoni TR Alumunium
--- Jalankan seluruh script ini di SQL Editor pada dashboard Supabase Anda.
--- =============================================================================
+-- Skema database dan kebijakan Row-Level Security (RLS) testimoni TR Alumunium.
+-- Jalankan query ini melalui SQL Editor di dashboard Supabase.
 
 CREATE TABLE IF NOT EXISTS public.testimonials (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

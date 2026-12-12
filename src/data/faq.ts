@@ -5,30 +5,30 @@ export const faqItems: FaqItem[] = [
     id: 'cara-pemesanan',
     question: 'Bagaimana cara memesan lemari atau furnitur di TR Alumunium?',
     answer:
-      'Sangat mudah! Anda cukup pilih model di katalog lalu klik tombol "Tanya Harga via WA" atau langsung chat ke 0822 8071 1352. Tim kami akan membantu menjelaskan detail ukuran, pilihan bahan, estimasi biaya, dan jadwal pengerjaan sebelum Anda memutuskan memesan.',
+      'Pilih model dari katalog lalu klik "Tanya Harga via WA", atau kirim pesan langsung ke 0822 8071 1352. Kami akan membantu menghitung ukuran, pilihan bahan, estimasi biaya, dan jadwal pengerjaan sebelum Anda memesan.',
   },
   {
     id: 'pesanan-custom',
     question: 'Apakah bisa pesan custom ukuran, warna, dan jumlah pintu sesuai ruangan?',
     answer:
-      'Bisa sekali. Anda dapat menentukan panjang, lebar, tinggi, jumlah pintu, jenis kaca (bening, es/buram, atau cermin), serta warna rangka atau panel ACP agar pas dengan sudut ruangan rumah Anda.',
+      'Bisa. Panjang, lebar, tinggi, jumlah pintu, jenis kaca (bening, es, atau cermin), serta warna rangka atau panel ACP dapat disesuaikan dengan ukuran ruangan rumah Anda.',
   },
   {
     id: 'estimasi-pengerjaan',
     question: 'Berapa lama estimasi waktu pengerjaannya?',
     answer:
-      'Untuk model standar seperti rak piring atau lemari pakaian 2–3 pintu umumnya memakan waktu sekitar 3–7 hari kerja tergantung antrean pesanan. Untuk pesanan set dapur atau ukuran custom penuh, estimasi waktu akan kami sampaikan secara transparan saat konsultasi di WhatsApp.',
+      'Model standar seperti rak piring atau lemari pakaian 2-3 pintu umumnya selesai dalam 3-7 hari kerja sesuai antrean pesanan. Untuk set dapur atau ukuran custom penuh, estimasi waktu kami informasikan sejak awal lewat WhatsApp.',
   },
   {
     id: 'pengantaran-rumah',
-    question: 'Apakah tersedia layanan pengantaran dan pemasangan ke rumah?',
+    question: 'Apakah tersedia layanan pengantaran ke rumah?',
     answer:
-      'Ya, kami melayani pengantaran langsung ke rumah pelanggan di area SK 11 Harapan Makmur, Rantau Rasau, dan wilayah sekitarnya. Untuk lemari set dapur atau ukuran besar, tim kami juga membantu penataan dan pemasangan hingga rapi.',
+      'Ya, kami mengantar langsung ke rumah pelanggan di area SK 11 Harapan Makmur, Rantau Rasau, dan sekitarnya, sekaligus membantu penataan serta pengecekan pintu dan kunci di lokasi.',
   },
   {
     id: 'keunggulan-alumunium',
-    question: 'Apa keunggulan lemari alumunium dibanding lemari kayu atau plastik?',
+    question: 'Apa keunggulan furnitur alumunium dibanding kayu atau plastik?',
     answer:
-      'Furnitur alumunium sepenuhnya anti rayap, anti karat, tahan air dan kelembaban, tidak mudah lapuk maupun berjamur, serta jauh lebih kokoh dan mudah dibersihkan. Sangat awet dipakai bertahun-tahun untuk kamar tidur maupun area dapur.',
+      'Rangka alumunium tidak dimakan rayap, tidak berkarat, tahan cipratan air dan udara lembab, serta mudah dilap bersih. Cocok untuk pemakaian jangka panjang di kamar tidur maupun dapur.',
   },
 ];

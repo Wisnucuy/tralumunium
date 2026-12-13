@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
   Eye,
   EyeOff,
-  Loader2,
   Pencil,
   Plus,
   RefreshCw,
-  Save,
   Trash2,
 } from 'lucide-react';
 import {
@@ -19,22 +17,16 @@ import {
 } from '../../lib/supabase';
 import type { AdminFaqRecord } from '../../types';
 import { AdminConfirmDialog } from './AdminConfirmDialog';
+import { AdminFaqFormModal } from './AdminFaqFormModal';
 
 export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
-  const questionInputRef = useRef<HTMLInputElement>(null);
-
   const [items, setItems] = useState<AdminFaqRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingId, setEditingId] = useState<string>('');
-  const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
-  const [sortOrder, setSortOrder] = useState('100');
-  const [isActive, setIsActive] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const [editingFaq, setEditingFaq] = useState<AdminFaqRecord | null>(null);
 
   const [busyId, setBusyId] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<AdminFaqRecord | null>(null);
@@ -59,75 +51,28 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
     void loadFaqs();
   }, [loadFaqs]);
 
-  const openCreateForm = () => {
-    setEditingId('');
-    setQuestion('');
-    setAnswer('');
-    setSortOrder(String((items.length + 1) * 10));
-    setIsActive(true);
-    setErrorMessage(null);
-    setIsFormOpen(true);
-    window.setTimeout(() => questionInputRef.current?.focus(), 0);
-  };
+  const counts = useMemo(() => {
+    const activeCount = items.filter((item) => item.isActive).length;
+    return {
+      total: items.length,
+      active: activeCount,
+      hidden: items.length - activeCount,
+    };
+  }, [items]);
 
-  const openEditForm = (item: AdminFaqRecord) => {
-    setEditingId(item.id);
-    setQuestion(item.question);
-    setAnswer(item.answer);
-    setSortOrder(String(item.sortOrder));
-    setIsActive(item.isActive);
-    setErrorMessage(null);
-    setIsFormOpen(true);
-    window.setTimeout(() => questionInputRef.current?.focus(), 0);
-  };
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setErrorMessage(null);
-    setActionNotice(null);
-
-    const cleanQ = question.trim();
-    const cleanA = answer.trim();
-
-    if (cleanQ.length < 5 || cleanQ.length > 200) {
-      setErrorMessage('Pertanyaan wajib diisi antara 5 sampai 200 karakter.');
-      return;
-    }
-
-    if (cleanA.length < 5 || cleanA.length > 800) {
-      setErrorMessage('Jawaban wajib diisi antara 5 sampai 800 karakter.');
-      return;
-    }
-
-    const parsedOrder = Number.parseInt(sortOrder, 10);
-    setIsSaving(true);
-    try {
-      const saved = await saveAdminFaq({
-        id: editingId,
-        question: cleanQ,
-        answer: cleanA,
-        sortOrder: Number.isFinite(parsedOrder) ? parsedOrder : 100,
-        isActive,
-      });
-      setItems((prev) => {
-        const exists = prev.some((row) => row.id === saved.id);
-        const next = exists
-          ? prev.map((row) => (row.id === saved.id ? saved : row))
-          : [...prev, saved];
-        return next.sort((a, b) => a.sortOrder - b.sortOrder);
-      });
-      setIsFormOpen(false);
-      setActionNotice(
-        editingId
-          ? 'Pertanyaan & jawaban berhasil diperbarui.'
-          : 'Pertanyaan baru berhasil ditambahkan ke halaman utama.',
-      );
-      onDataChanged();
-    } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Gagal menyimpan FAQ.');
-    } finally {
-      setIsSaving(false);
-    }
+  const handleSaveFaq = async (record: AdminFaqRecord) => {
+    const saved = await saveAdminFaq(record);
+    setItems((prev) => {
+      const exists = prev.some((row) => row.id === saved.id);
+      const next = exists ? prev.map((row) => (row.id === saved.id ? saved : row)) : [...prev, saved];
+      return next.sort((a, b) => a.sortOrder - b.sortOrder);
+    });
+    setActionNotice(
+      editingFaq
+        ? 'Pertanyaan & jawaban berhasil diperbarui.'
+        : 'Pertanyaan baru berhasil ditambahkan ke halaman utama.',
+    );
+    onDataChanged();
   };
 
   const handleToggleActive = async (item: AdminFaqRecord) => {
@@ -173,13 +118,17 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
         <div>
           <h2 className="text-xl font-extrabold text-brand-ink">Tanya Jawab (FAQ)</h2>
           <p className="text-sm text-brand-muted">
-            Atur jawaban pertanyaan yang sering ditanyakan calon pembeli sebelum pesan lewat WhatsApp.
+            Semua pertanyaan yang tampil di website ada di sini. Klik Edit untuk mengubah pertanyaan
+            atau jawaban, Sembunyikan, atau Hapus.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={openCreateForm}
+          onClick={() => {
+            setEditingFaq(null);
+            setIsFormOpen(true);
+          }}
           className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-sm transition-colors shrink-0"
         >
           <Plus className="w-4 h-4" aria-hidden="true" />
@@ -187,109 +136,24 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
         </button>
       </div>
 
-      {isFormOpen && (
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="rounded-xl bg-white border-2 border-brand-navy/25 p-5 sm:p-6 space-y-4"
-        >
-          <h3 className="text-lg font-extrabold text-brand-ink">
-            {editingId ? 'Edit Pertanyaan & Jawaban' : 'Tambah Pertanyaan Baru'}
-          </h3>
-
-          <div>
-            <label htmlFor="faq-question" className="block text-sm font-bold text-brand-ink mb-1.5">
-              Pertanyaan Pembeli <span className="text-brand-accent">*</span>
-            </label>
-            <input
-              ref={questionInputRef}
-              id="faq-question"
-              type="text"
-              required
-              maxLength={200}
-              placeholder="Contoh: Apakah bisa pesan warna rangka hitam?"
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-500 focus:border-brand-royalText"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="faq-answer" className="block text-sm font-bold text-brand-ink mb-1.5">
-              Jawaban Jelas <span className="text-brand-accent">*</span>
-            </label>
-            <textarea
-              id="faq-answer"
-              rows={3}
-              required
-              maxLength={800}
-              placeholder="Tulis jawaban lengkap dengan bahasa yang mudah dipahami"
-              value={answer}
-              onChange={(event) => setAnswer(event.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-[15px] text-brand-ink placeholder:text-slate-500 focus:border-brand-royalText resize-y"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div className="sm:col-span-4">
-              <label htmlFor="faq-order" className="block text-sm font-bold text-brand-ink mb-1">
-                Urutan Tampil
-              </label>
-              <input
-                id="faq-order"
-                type="number"
-                min={1}
-                max={9999}
-                value={sortOrder}
-                onChange={(event) => setSortOrder(event.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-300 text-sm text-brand-ink focus:border-brand-royalText"
-              />
-            </div>
-
-            <div className="sm:col-span-8 sm:pt-5">
-              <label className="flex items-center gap-3 min-h-[44px] px-3.5 py-2 rounded-lg border border-slate-200 bg-brand-surface">
-                <input
-                  type="checkbox"
-                  checked={isActive}
-                  onChange={(event) => setIsActive(event.target.checked)}
-                  className="w-5 h-5 accent-brand-navy rounded shrink-0"
-                />
-                <span className="text-sm font-semibold text-brand-ink">
-                  Tampilkan pertanyaan ini di halaman utama
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div className="pt-2 flex flex-col-reverse sm:flex-row justify-end gap-2.5">
-            <button
-              type="button"
-              disabled={isSaving}
-              onClick={() => setIsFormOpen(false)}
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg border border-slate-300 bg-white hover:bg-brand-surface text-brand-navy font-bold text-sm"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-brand-navy hover:bg-brand-royalText disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold text-sm"
-            >
-              {isSaving ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" />
-                  <span>Menyimpan...</span>
-                </>
-              ) : (
-                <>
-                  <Save className="w-4 h-4" aria-hidden="true" />
-                  <span>Simpan Pertanyaan</span>
-                </>
-              )}
-            </button>
-          </div>
-        </form>
-      )}
+      <div className="grid grid-cols-3 gap-3 sm:gap-4 bg-white border border-slate-200 rounded-xl divide-x divide-slate-200">
+        <div className="p-4">
+          <p className="text-xs font-semibold text-brand-muted">Total FAQ</p>
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold text-brand-ink">{counts.total}</p>
+        </div>
+        <div className="p-4">
+          <p className="text-xs font-semibold text-brand-muted">Tampil di Web</p>
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold text-brand-whatsapp">
+            {counts.active}
+          </p>
+        </div>
+        <div className="p-4">
+          <p className="text-xs font-semibold text-brand-muted">Disembunyikan</p>
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold text-brand-muted">
+            {counts.hidden}
+          </p>
+        </div>
+      </div>
 
       {actionNotice && (
         <div
@@ -332,8 +196,19 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl bg-white border border-slate-200 p-8 text-center">
+        <div className="rounded-xl bg-white border border-slate-200 p-8 text-center space-y-3">
           <p className="text-base font-bold text-brand-ink">Belum ada daftar pertanyaan tersimpan.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setEditingFaq(null);
+              setIsFormOpen(true);
+            }}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-sm"
+          >
+            <Plus className="w-4 h-4" aria-hidden="true" />
+            <span>Tambah Pertanyaan Pertama</span>
+          </button>
         </div>
       ) : (
         <div className="space-y-3">
@@ -369,7 +244,10 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
                   <button
                     type="button"
                     disabled={isBusy}
-                    onClick={() => openEditForm(item)}
+                    onClick={() => {
+                      setEditingFaq(item);
+                      setIsFormOpen(true);
+                    }}
                     className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-lg border border-slate-300 bg-white hover:bg-brand-surface text-brand-navy font-bold text-sm"
                   >
                     <Pencil className="w-4 h-4" aria-hidden="true" />
@@ -410,6 +288,17 @@ export function AdminFaqTab({ onDataChanged }: { onDataChanged: () => void }) {
           })}
         </div>
       )}
+
+      <AdminFaqFormModal
+        isOpen={isFormOpen}
+        editingFaq={editingFaq}
+        defaultSortOrder={(items.length + 1) * 10}
+        onSave={handleSaveFaq}
+        onClose={() => {
+          setIsFormOpen(false);
+          setEditingFaq(null);
+        }}
+      />
 
       <AdminConfirmDialog
         isOpen={pendingDelete !== null}

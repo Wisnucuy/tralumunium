@@ -26,52 +26,59 @@ export function FaqAccordion() {
         </div>
 
         <div className="mt-8 sm:mt-10 space-y-3">
-          {faqItems.map((item) => {
-            const isOpen = openId === item.id;
-            const panelId = `faq-panel-${item.id}`;
-            const buttonId = `faq-button-${item.id}`;
+          {faqItems.length === 0 ? (
+            <div className="rounded-xl border border-slate-200 bg-brand-surface p-6 text-center text-sm text-brand-muted">
+              Belum ada pertanyaan umum yang ditampilkan. Silakan hubungi kami langsung lewat
+              WhatsApp di bawah ini.
+            </div>
+          ) : (
+            faqItems.map((item) => {
+              const isOpen = openId === item.id;
+              const panelId = `faq-panel-${item.id}`;
+              const buttonId = `faq-button-${item.id}`;
 
-            return (
-              <div
-                key={item.id}
-                className={`rounded-xl border transition-colors ${
-                  isOpen ? 'border-brand-royalText bg-white' : 'border-slate-200 bg-brand-surface'
-                }`}
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => toggleItem(item.id)}
-                    className="w-full min-h-[56px] px-5 py-4 flex items-center justify-between gap-4 text-left"
-                  >
-                    <span className="text-[15px] sm:text-base font-bold text-brand-ink leading-snug">
-                      {item.question}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-brand-royalText shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-xl border transition-colors ${
+                    isOpen ? 'border-brand-royalText bg-white' : 'border-slate-200 bg-brand-surface'
+                  }`}
+                >
+                  <h3>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleItem(item.id)}
+                      className="w-full min-h-[56px] px-5 py-4 flex items-center justify-between gap-4 text-left"
+                    >
+                      <span className="text-[15px] sm:text-base font-bold text-brand-ink leading-snug">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-brand-royalText shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
 
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-5 pb-5 pt-0 text-[15px] text-brand-muted leading-relaxed border-t border-slate-100"
-                  >
-                    <p className="pt-3">{item.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  {isOpen && (
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="px-5 pb-5 pt-0 text-[15px] text-brand-muted leading-relaxed border-t border-slate-100"
+                    >
+                      <p className="pt-3">{item.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
         </div>
 
         <div className="mt-8">

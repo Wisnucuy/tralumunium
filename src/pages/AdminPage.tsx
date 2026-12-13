@@ -37,7 +37,27 @@ const ADMIN_TABS: ReadonlyArray<{ id: AdminTab; label: string; icon: typeof Pack
   { id: 'settings', label: 'Kontak & Alamat', icon: PhoneCall },
 ];
 
-const AUTO_SEEDED_STORAGE_KEY = 'tr_alumunium_auto_seeded_v1';
+const SEEDED_KEYS = {
+  products: 'tr_alumunium_seeded_products_v1',
+  faqs: 'tr_alumunium_seeded_faqs_v1',
+  settings: 'tr_alumunium_seeded_settings_v1',
+} as const;
+
+function wasSeededBefore(key: string): boolean {
+  try {
+    return window.localStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markSeeded(key: string): void {
+  try {
+    window.localStorage.setItem(key, '1');
+  } catch {
+    // Abaikan jika penyimpanan lokal dibatasi
+  }
+}
 
 export default function AdminPage() {
   const { refreshContent } = useSiteContent();
@@ -103,38 +123,34 @@ export default function AdminPage() {
     setInitError(null);
     try {
       let status = await checkAdminDatabaseStatus();
-      const allEmpty =
-        status.schemaReady &&
-        !status.hasProducts &&
-        !status.hasFaqs &&
-        !status.hasSiteSettings;
-      const hasEmptyTable =
-        status.schemaReady &&
-        (!status.hasProducts || !status.hasFaqs || !status.hasSiteSettings);
+      if (status.schemaReady) {
+        const allEmpty = !status.hasProducts && !status.hasFaqs && !status.hasSiteSettings;
+        const seedProducts = !status.hasProducts && (allEmpty || !wasSeededBefore(SEEDED_KEYS.products));
+        const seedFaqs = !status.hasFaqs && (allEmpty || !wasSeededBefore(SEEDED_KEYS.faqs));
+        const seedSettings =
+          !status.hasSiteSettings && (allEmpty || !wasSeededBefore(SEEDED_KEYS.settings));
 
-      let alreadyAutoSeeded = false;
-      try {
-        alreadyAutoSeeded = window.localStorage.getItem(AUTO_SEEDED_STORAGE_KEY) === '1';
-      } catch {
-        alreadyAutoSeeded = false;
-      }
-
-      if (allEmpty || (hasEmptyTable && !alreadyAutoSeeded)) {
-        try {
-          await seedInitialDataToDatabase(status);
+        if (seedProducts || seedFaqs || seedSettings) {
           try {
-            window.localStorage.setItem(AUTO_SEEDED_STORAGE_KEY, '1');
-          } catch {
-            // Abaikan jika penyimpanan lokal dibatasi
+            await seedInitialDataToDatabase({
+              schemaReady: true,
+              hasProducts: !seedProducts,
+              hasFaqs: !seedFaqs,
+              hasSiteSettings: !seedSettings,
+              missingTablesMessage: null,
+            });
+            if (seedProducts) markSeeded(SEEDED_KEYS.products);
+            if (seedFaqs) markSeeded(SEEDED_KEYS.faqs);
+            if (seedSettings) markSeeded(SEEDED_KEYS.settings);
+            status = await checkAdminDatabaseStatus();
+            void refreshContent();
+          } catch (err) {
+            setInitError(
+              err instanceof Error && err.message
+                ? `Gagal menyiapkan data awal: ${err.message}`
+                : 'Gagal menyiapkan data awal ke database.',
+            );
           }
-          status = await checkAdminDatabaseStatus();
-          void refreshContent();
-        } catch (err) {
-          setInitError(
-            err instanceof Error && err.message
-              ? `Gagal menyiapkan data produk awal: ${err.message}`
-              : 'Gagal menyiapkan data produk awal ke database.',
-          );
         }
       }
 

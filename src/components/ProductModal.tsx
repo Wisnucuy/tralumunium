@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Ruler, X } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
 import type { Product, ProductGalleryImage } from '../types';
 import { WhatsAppIcon } from './BrandIcons';
@@ -13,6 +14,7 @@ const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function ProductModal({ product, onClose }: ProductModalProps) {
+  const { siteConfig } = useSiteContent();
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -77,7 +79,11 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
   const safeIndex = activeImageIndex < images.length ? activeImageIndex : 0;
   const activeImage = images[safeIndex];
   const hasMultipleAngles = images.length > 1;
-  const waUrl = buildProductWhatsAppUrl(product.name, product.dimensions);
+  const waUrl = buildProductWhatsAppUrl(
+    product.name,
+    product.dimensions,
+    siteConfig.whatsappNumber,
+  );
 
   return (
     <div

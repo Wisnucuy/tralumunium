@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp, Eye, Images, Ruler } from 'lucide-react';
-import { PRODUCT_CATEGORIES, products } from '../data/products';
+import { useSiteContent } from '../context/SiteContentContext';
+import { PRODUCT_CATEGORIES } from '../data/products';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
 import type { Product, ProductCategory } from '../types';
 import { WhatsAppIcon } from './BrandIcons';
@@ -15,6 +16,7 @@ interface ProductCatalogProps {
 }
 
 export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
+  const { products, siteConfig } = useSiteContent();
   const [activeCategory, setActiveCategory] = useState<FilterTab>('Semua');
   const [showAllProducts, setShowAllProducts] = useState(false);
 
@@ -23,7 +25,7 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
       return products;
     }
     return products.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, products]);
 
   const visibleProducts = useMemo(() => {
     if (activeCategory === 'Semua' && !showAllProducts) {
@@ -78,7 +80,11 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
 
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleProducts.map((product) => {
-            const waUrl = buildProductWhatsAppUrl(product.name, product.dimensions);
+            const waUrl = buildProductWhatsAppUrl(
+              product.name,
+              product.dimensions,
+              siteConfig.whatsappNumber,
+            );
             const angleCount = product.galleryImages?.length ?? 1;
 
             return (

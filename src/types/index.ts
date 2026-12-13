@@ -5,6 +5,22 @@ export type ProductCategory =
   | 'Meja Dapur'
   | 'Lemari Set Dapur';
 
+export interface SiteConfig {
+  brandName: string;
+  brandNavbarTitle: string;
+  tagline: string;
+  whatsappNumber: string;
+  whatsappDisplay: string;
+  facebookHandle: string;
+  facebookUrl: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  address: string;
+  serviceAreaNote: string;
+  operatingHours: readonly string[];
+  copyrightYear: number;
+}
+
 export interface ProductGalleryImage {
   label: string;
   url: string;
@@ -22,6 +38,12 @@ export interface Product {
   isFeatured?: boolean;
 }
 
+export interface AdminProductRecord extends Product {
+  isActive: boolean;
+  sortOrder: number;
+  updatedAt?: string;
+}
+
 export interface GalleryItem {
   id: string;
   title: string;
@@ -35,6 +57,11 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface AdminFaqRecord extends FaqItem {
+  isActive: boolean;
+  sortOrder: number;
+}
+
 export interface Testimonial {
   id: string;
   customer_name: string;
@@ -42,4 +69,8 @@ export interface Testimonial {
   rating: number; // 1 - 5
   comment: string;
   created_at: string;
+}
+
+export interface AdminTestimonialRecord extends Testimonial {
+  is_approved: boolean;
 }

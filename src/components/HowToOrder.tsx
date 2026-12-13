@@ -1,4 +1,5 @@
 import { MessageCircle, Ruler, Truck, Wrench } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { WhatsAppIcon } from './BrandIcons';
 
@@ -30,6 +31,8 @@ const ORDER_STEPS = [
 ] as const;
 
 export function HowToOrder() {
+  const { siteConfig } = useSiteContent();
+
   return (
     <section id="cara-pesan" className="bg-brand-surface py-14 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,7 +72,7 @@ export function HowToOrder() {
 
         <div className="mt-8">
           <a
-            href={buildGeneralConsultationWhatsAppUrl()}
+            href={buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-base transition-colors"

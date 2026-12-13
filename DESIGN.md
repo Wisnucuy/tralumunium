@@ -20,3 +20,8 @@
 - **Motif Identitas:** Bingkai profil alumunium tipis (`1px` border `slate-200`, pembatas garis horizontal/vertikal `divide-slate-200`, dan sudut terukur).
 - **Skala Radius:** `rounded-md` (6px) untuk label, `rounded-lg` (8px) untuk tombol dan input, `rounded-xl` (12px) untuk kartu dan dialog, `rounded-full` khusus untuk tombol WhatsApp mengambang dan indikator slide.
 - **Elevasi:** Kartu konten duduk datar dengan border `1px` tanpa bayangan mengambang; bayangan (`shadow-xl`) hanya dipakai pada modal dialog dan tombol WhatsApp mengambang.
+
+
+## Panel Admin Tersembunyi (Pengelola Non-IT)
+- **Akses Privat:** Rute rahasia (`/kelola-tr-alumunium` atau `VITE_ADMIN_PATH`) tidak ditautkan di navbar, footer, atau bagian mana pun pada website publik, serta diberi meta `noindex, nofollow`.
+- **Dial & Bahasa:** Tetap `ENERGY 1 / RHYTHM 3 / MOTION 1` dengan bahasa Indonesia sehari-hari bebas istilah teknis, tombol `min-h-[44px]` ramah sentuhan HP, tab navigasi berdasarkan tugas pemilik (Produk, Ulasan, Tanya Jawab, Kontak & Alamat), dan dialog konfirmasi di dalam halaman sebelum menghapus data.

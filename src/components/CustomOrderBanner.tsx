@@ -1,8 +1,10 @@
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildCustomOrderWhatsAppUrl } from '../lib/whatsapp';
 import { WhatsAppIcon } from './BrandIcons';
 
 export function CustomOrderBanner() {
-  const customWaUrl = buildCustomOrderWhatsAppUrl();
+  const { siteConfig } = useSiteContent();
+  const customWaUrl = buildCustomOrderWhatsAppUrl(siteConfig.whatsappNumber);
 
   return (
     <section aria-label="Layanan Pesanan Custom" className="py-10 sm:py-14 bg-white">

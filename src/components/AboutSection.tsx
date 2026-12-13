@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Check, Clock, Copy, MapPin, ShieldCheck } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
 
 export function AboutSection() {
+  const { siteConfig } = useSiteContent();
   const [isCopied, setIsCopied] = useState(false);
 
   const handleCopyAddress = async () => {
@@ -137,7 +138,7 @@ export function AboutSection() {
 
               <div className="pt-1 flex flex-wrap gap-2.5">
                 <a
-                  href={buildGeneralConsultationWhatsAppUrl()}
+                  href={buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-sm transition-colors"

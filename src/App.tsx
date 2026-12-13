@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { CustomOrderBanner } from './components/CustomOrderBanner';
 import { FaqAccordion } from './components/FaqAccordion';
@@ -11,10 +11,23 @@ import { ProductCatalog } from './components/ProductCatalog';
 import { ProductModal } from './components/ProductModal';
 import { TestimonialSection } from './components/TestimonialSection';
 import { ValueProposition } from './components/ValueProposition';
+import { SiteContentProvider } from './context/SiteContentContext';
 import { fetchTestimonials } from './lib/supabase';
 import type { Product, Testimonial } from './types';
 
-export function App() {
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+
+const CONFIGURED_ADMIN_PATH = (
+  import.meta.env.VITE_ADMIN_PATH?.trim() || '/kelola-tr-alumunium'
+).replace(/\/+$/, '');
+
+function isSecretAdminPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  const normalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  return normalized === CONFIGURED_ADMIN_PATH;
+}
+
+function StorefrontView() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
@@ -97,6 +110,38 @@ export function App() {
         onClose={() => setSelectedProduct(null)}
       />
     </div>
+  );
+}
+
+export function App() {
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => isSecretAdminPath());
+
+  useEffect(() => {
+    const handleRouteChange = () => setIsAdminRoute(isSecretAdminPath());
+    window.addEventListener('popstate', handleRouteChange);
+    return () => window.removeEventListener('popstate', handleRouteChange);
+  }, []);
+
+  return (
+    <SiteContentProvider skipInitialFetch={isAdminRoute}>
+      {isAdminRoute ? (
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-live="polite"
+              className="min-h-screen bg-brand-surface flex items-center justify-center p-6"
+            >
+              <p className="text-sm font-bold text-brand-navy">Memuat panel pengelola...</p>
+            </div>
+          }
+        >
+          <AdminPage />
+        </Suspense>
+      ) : (
+        <StorefrontView />
+      )}
+    </SiteContentProvider>
   );
 }
 

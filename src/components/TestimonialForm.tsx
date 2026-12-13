@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send, Star } from 'lucide-react';
-import { products } from '../data/products';
+import { useSiteContent } from '../context/SiteContentContext';
 import { submitTestimonial } from '../lib/supabase';
 import type { Testimonial } from '../types';
 
@@ -51,6 +51,7 @@ interface TestimonialFormProps {
 }
 
 export function TestimonialForm({ onTestimonialCreated }: TestimonialFormProps) {
+  const { products } = useSiteContent();
   const [customerName, setCustomerName] = useState('');
   const [productPurchased, setProductPurchased] = useState('');
   const [rating, setRating] = useState<number>(5);

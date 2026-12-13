@@ -1,8 +1,10 @@
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { WhatsAppIcon } from './BrandIcons';
 
 export function FloatingWhatsApp() {
-  const waUrl = buildGeneralConsultationWhatsAppUrl();
+  const { siteConfig } = useSiteContent();
+  const waUrl = buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber);
 
   return (
     <a

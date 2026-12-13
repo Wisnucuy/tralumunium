@@ -1,5 +1,5 @@
 import { MapPin } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { BrandLogo, FacebookIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
 
@@ -13,7 +13,8 @@ const QUICK_LINKS = [
 ] as const;
 
 export function Footer() {
-  const waUrl = buildGeneralConsultationWhatsAppUrl();
+  const { siteConfig } = useSiteContent();
+  const waUrl = buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber);
 
   return (
     <footer className="bg-brand-navy text-white border-t-[3px] border-brand-accentLine">

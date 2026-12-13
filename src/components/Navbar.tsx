@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
+import { useSiteContent } from '../context/SiteContentContext';
 import { BrandLogo } from './BrandIcons';
 
 const NAV_LINKS = [
@@ -14,6 +14,7 @@ const NAV_LINKS = [
 type NavHref = (typeof NAV_LINKS)[number]['href'];
 
 export function Navbar() {
+  const { siteConfig } = useSiteContent();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<NavHref>('#beranda');
   const scrollLockUntilRef = useRef<number>(0);

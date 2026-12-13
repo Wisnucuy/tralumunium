@@ -6,8 +6,7 @@ import {
   Pause,
   Play,
 } from 'lucide-react';
-import { products } from '../data/products';
-import { siteConfig } from '../data/siteConfig';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import type { Product } from '../types';
 import { StarRatingDisplay, WhatsAppIcon } from './BrandIcons';
@@ -29,14 +28,18 @@ interface HeroProps {
 }
 
 export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps) {
-  const consultationUrl = buildGeneralConsultationWhatsAppUrl();
+  const { products, siteConfig } = useSiteContent();
+  const consultationUrl = buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber);
 
   const heroSamples = useMemo(() => {
     const picked = HERO_SAMPLE_IDS.map((id) => products.find((item) => item.id === id)).filter(
       (item): item is Product => Boolean(item),
     );
-    return picked.length > 0 ? picked : products.slice(0, 5);
-  }, []);
+    const featured = products.filter((item) => item.isFeatured);
+    if (picked.length >= 3) return picked;
+    if (featured.length > 0) return featured.slice(0, 5);
+    return products.slice(0, 5);
+  }, [products]);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);

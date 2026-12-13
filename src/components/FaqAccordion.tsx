@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { faqItems } from '../data/faq';
+import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { WhatsAppIcon } from './BrandIcons';
 
 export function FaqAccordion() {
+  const { faqs: faqItems, siteConfig } = useSiteContent();
   const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
 
   const toggleItem = (id: string) => {
@@ -78,7 +79,7 @@ export function FaqAccordion() {
             Masih ada pertanyaan ukuran atau model khusus?
           </p>
           <a
-            href={buildGeneralConsultationWhatsAppUrl()}
+            href={buildGeneralConsultationWhatsAppUrl(siteConfig.whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-brand-navy hover:bg-brand-royalText text-white font-bold text-sm transition-colors"

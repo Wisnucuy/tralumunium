@@ -78,7 +78,23 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {visibleProducts.length === 0 ? (
+          <div className="mt-6 rounded-xl bg-white border border-slate-200 p-8 text-center space-y-3">
+            <p className="text-base font-bold text-brand-ink">
+              Belum ada produk ditampilkan untuk kategori ini.
+            </p>
+            {activeCategory !== 'Semua' && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory('Semua')}
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-brand-navy hover:bg-brand-royalText text-white font-bold text-sm transition-colors"
+              >
+                Tampilkan Semua Kategori
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleProducts.map((product) => {
             const waUrl = buildProductWhatsAppUrl(
               product.name,
@@ -172,7 +188,8 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
               </article>
             );
           })}
-        </div>
+          </div>
+        )}
 
         {canToggleAll && (
           <div className="mt-9 text-center">

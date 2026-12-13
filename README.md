@@ -59,7 +59,7 @@ Pastikan **Node.js** (versi 18 atau lebih baru) sudah terpasang.
 
 - Panel admin **tidak ditautkan di navbar, footer, maupun bagian mana pun di website utama**, sehingga tidak mudah ditemukan pengunjung umum.
 - Secara bawaan, rute panel admin berada di jalur tersembunyi `/kelola-tr-alumunium` (atau sesuai nilai `VITE_ADMIN_PATH` bila Anda mengubahnya di `.env` / Vercel Environment Variables).
-- Saat pertama kali masuk ke panel admin dengan akun Supabase Authentication, gunakan tombol **"Isi Otomatis Data Awal Website"** agar seluruh produk, FAQ, dan kontak saat ini langsung masuk ke database dan siap diubah kapan saja.
+- Saat pertama kali masuk ke panel admin dengan akun Supabase Authentication, data bawaan produk, FAQ, dan kontak otomatis disalin ke database bila tabel masih kosong sehingga siap langsung diubah kapan saja.
 - Konfigurasi [`vercel.json`](vercel.json) sudah disertakan agar akses langsung ke tautan admin tidak terkena halaman *404 Not Found* saat dibuka atau di-refresh di browser.
 
 ---

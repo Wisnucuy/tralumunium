@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import {
   AlertCircle,
-  CheckCircle2,
   Database,
   ExternalLink,
   HelpCircle,
@@ -38,6 +37,8 @@ const ADMIN_TABS: ReadonlyArray<{ id: AdminTab; label: string; icon: typeof Pack
   { id: 'settings', label: 'Kontak & Alamat', icon: PhoneCall },
 ];
 
+const AUTO_SEEDED_STORAGE_KEY = 'tr_alumunium_auto_seeded_v1';
+
 export default function AdminPage() {
   const { refreshContent } = useSiteContent();
 
@@ -47,9 +48,7 @@ export default function AdminPage() {
 
   const [dbStatus, setDbStatus] = useState<AdminDatabaseStatus | null>(null);
   const [isCheckingDb, setIsCheckingDb] = useState(false);
-  const [isSeeding, setIsSeeding] = useState(false);
-  const [seedMessage, setSeedMessage] = useState<string | null>(null);
-  const [seedError, setSeedError] = useState<string | null>(null);
+  const [initError, setInitError] = useState<string | null>(null);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -101,13 +100,49 @@ export default function AdminPage() {
 
   const refreshDatabaseStatus = useCallback(async () => {
     setIsCheckingDb(true);
+    setInitError(null);
     try {
-      const status = await checkAdminDatabaseStatus();
+      let status = await checkAdminDatabaseStatus();
+      const allEmpty =
+        status.schemaReady &&
+        !status.hasProducts &&
+        !status.hasFaqs &&
+        !status.hasSiteSettings;
+      const hasEmptyTable =
+        status.schemaReady &&
+        (!status.hasProducts || !status.hasFaqs || !status.hasSiteSettings);
+
+      let alreadyAutoSeeded = false;
+      try {
+        alreadyAutoSeeded = window.localStorage.getItem(AUTO_SEEDED_STORAGE_KEY) === '1';
+      } catch {
+        alreadyAutoSeeded = false;
+      }
+
+      if (allEmpty || (hasEmptyTable && !alreadyAutoSeeded)) {
+        try {
+          await seedInitialDataToDatabase(status);
+          try {
+            window.localStorage.setItem(AUTO_SEEDED_STORAGE_KEY, '1');
+          } catch {
+            // Abaikan jika penyimpanan lokal dibatasi
+          }
+          status = await checkAdminDatabaseStatus();
+          void refreshContent();
+        } catch (err) {
+          setInitError(
+            err instanceof Error && err.message
+              ? `Gagal menyiapkan data produk awal: ${err.message}`
+              : 'Gagal menyiapkan data produk awal ke database.',
+          );
+        }
+      }
+
       setDbStatus(status);
     } finally {
       setIsCheckingDb(false);
     }
-  }, []);
+  }, [refreshContent]);
 
   useEffect(() => {
     if (!session) {
@@ -116,26 +151,6 @@ export default function AdminPage() {
     }
     void refreshDatabaseStatus();
   }, [session, refreshDatabaseStatus]);
-
-  const handleSeedDatabase = async () => {
-    setIsSeeding(true);
-    setSeedError(null);
-    setSeedMessage(null);
-    try {
-      await seedInitialDataToDatabase();
-      await refreshDatabaseStatus();
-      await refreshContent();
-      setSeedMessage(
-        'Seluruh data bawaan website (10 produk, 5 FAQ, dan kontak resmi) berhasil disalin ke database. Silakan ubah kapan saja.',
-      );
-    } catch (err) {
-      setSeedError(
-        err instanceof Error && err.message ? err.message : 'Gagal mengisi data awal database.',
-      );
-    } finally {
-      setIsSeeding(false);
-    }
-  };
 
   if (isCheckingSession) {
     return (
@@ -155,10 +170,6 @@ export default function AdminPage() {
   if (!session) {
     return <AdminLogin />;
   }
-
-  const needsSeed =
-    dbStatus?.schemaReady &&
-    (!dbStatus.hasProducts || !dbStatus.hasFaqs || !dbStatus.hasSiteSettings);
 
   return (
     <div className="min-h-screen flex flex-col bg-brand-surface text-brand-ink">
@@ -278,59 +289,23 @@ export default function AdminPage() {
           </div>
         ) : (
           <>
-            {needsSeed && (
-              <div className="rounded-xl bg-white border-2 border-brand-royalText/30 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <h2 className="text-base sm:text-lg font-extrabold text-brand-ink">
-                    Database Baru Masih Kosong: Salin Data Bawaan Sekarang?
-                  </h2>
-                  <p className="text-sm text-brand-muted leading-relaxed">
-                    Klik tombol di samping untuk menyalin otomatis 10 produk, 5 FAQ, serta nomor
-                    WhatsApp saat ini ke database sehingga Anda tinggal edit tanpa mengetik ulang.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  disabled={isSeeding}
-                  onClick={() => void handleSeedDatabase()}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-lg bg-brand-whatsapp hover:bg-brand-whatsappHover disabled:bg-slate-200 disabled:text-slate-500 text-white font-bold text-sm shrink-0 transition-colors"
-                >
-                  {isSeeding ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" />
-                      <span>Menyalin Data...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Database className="w-4 h-4" aria-hidden="true" />
-                      <span>Isi Otomatis Data Awal Website</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            )}
-
-            {seedMessage && (
-              <div
-                role="status"
-                className="flex items-start gap-2.5 rounded-lg bg-emerald-50 border border-emerald-200 p-3.5 text-sm text-emerald-800"
-              >
-                <CheckCircle2
-                  className="w-4 h-4 shrink-0 mt-0.5 text-brand-whatsapp"
-                  aria-hidden="true"
-                />
-                <span>{seedMessage}</span>
-              </div>
-            )}
-
-            {seedError && (
+            {initError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-lg bg-red-50 border border-red-200 p-3.5 text-sm text-red-700"
+                className="rounded-xl bg-white border border-red-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{seedError}</span>
+                <div className="flex items-start gap-2.5 text-sm text-red-700">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{initError}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void refreshDatabaseStatus()}
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-brand-navy hover:bg-brand-royalText text-white font-bold text-sm shrink-0"
+                >
+                  <RefreshCw className="w-4 h-4" aria-hidden="true" />
+                  <span>Coba Lagi</span>
+                </button>
               </div>
             )}
 

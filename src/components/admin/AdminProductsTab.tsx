@@ -138,8 +138,8 @@ export function AdminProductsTab({ onDataChanged }: { onDataChanged: () => void 
         <div>
           <h2 className="text-xl font-extrabold text-brand-ink">Daftar Produk Katalog</h2>
           <p className="text-sm text-brand-muted">
-            Tambah lemari baru, ganti foto, perbarui ukuran, atau sembunyikan model yang sedang
-            kosong.
+            Semua produk yang tampil di website ada di sini. Klik Edit untuk ubah foto/ukuran,
+            Sembunyikan sementara, atau Hapus produk.
           </p>
         </div>
 
@@ -254,7 +254,7 @@ export function AdminProductsTab({ onDataChanged }: { onDataChanged: () => void 
         <div className="rounded-xl bg-white border border-slate-200 p-8 text-center space-y-3">
           <p className="text-base font-bold text-brand-ink">Belum ada produk tersimpan di database.</p>
           <p className="text-sm text-brand-muted max-w-md mx-auto">
-            Tambahkan produk pertama atau gunakan tombol pengisian data bawaan di bagian atas.
+            Tambahkan produk pertama Anda ke katalog melalui tombol di bawah ini.
           </p>
           <button
             type="button"

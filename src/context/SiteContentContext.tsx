@@ -45,8 +45,12 @@ export function SiteContentProvider({
     ]);
 
     if (remoteConfig) setSiteConfig(remoteConfig);
-    if (remoteProducts && remoteProducts.length > 0) setProducts(remoteProducts);
-    if (remoteFaqs && remoteFaqs.length > 0) setFaqs(remoteFaqs);
+    if (remoteProducts !== null && (remoteConfig !== null || remoteProducts.length > 0)) {
+      setProducts(remoteProducts);
+    }
+    if (remoteFaqs !== null && (remoteConfig !== null || remoteFaqs.length > 0)) {
+      setFaqs(remoteFaqs);
+    }
   }, []);
 
   useEffect(() => {

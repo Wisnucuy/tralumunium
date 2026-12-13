@@ -133,16 +133,40 @@ function toStringArray(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
 }
 
-function toGalleryImages(value: unknown): ProductGalleryImage[] | undefined {
+const DEFAULT_PRODUCT_IMAGE_BY_ID = new Map(
+  defaultProducts.map((item) => [item.id, item.imageUrl]),
+);
+
+function resolveProductImageUrl(productId: string, rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  const isEphemeralBundledPath =
+    trimmed.startsWith('/src/assets/') ||
+    trimmed.startsWith('/assets/') ||
+    trimmed.startsWith('data:image/svg+xml');
+  if (!trimmed || isEphemeralBundledPath) {
+    return DEFAULT_PRODUCT_IMAGE_BY_ID.get(productId) ?? trimmed;
+  }
+  return trimmed;
+}
+
+function toGalleryImages(value: unknown, productId: string): ProductGalleryImage[] | undefined {
   if (!Array.isArray(value)) return undefined;
-  const valid = value.filter(
-    (item): item is ProductGalleryImage =>
-      typeof item === 'object' &&
-      item !== null &&
-      typeof (item as ProductGalleryImage).label === 'string' &&
-      typeof (item as ProductGalleryImage).url === 'string' &&
-      (item as ProductGalleryImage).url.trim().length > 0,
-  );
+  const valid = value
+    .filter(
+      (item): item is ProductGalleryImage =>
+        typeof item === 'object' &&
+        item !== null &&
+        typeof (item as ProductGalleryImage).label === 'string' &&
+        typeof (item as ProductGalleryImage).url === 'string' &&
+        (item as ProductGalleryImage).url.trim().length > 0,
+    )
+    .map((item) => ({
+      label: item.label,
+      url:
+        item.label === 'Tampak Depan'
+          ? resolveProductImageUrl(productId, item.url)
+          : item.url.trim(),
+    }));
   return valid.length > 0 ? valid : undefined;
 }
 
@@ -151,16 +175,17 @@ function mapRowToAdminProduct(row: Record<string, unknown>): AdminProductRecord 
   const category: ProductCategory = VALID_CATEGORIES.has(rawCategory as ProductCategory)
     ? (rawCategory as ProductCategory)
     : 'Lemari Pakaian';
+  const id = String(row.id ?? '');
 
   return {
-    id: String(row.id ?? ''),
+    id,
     name: String(row.name ?? ''),
     category,
     dimensions: String(row.dimensions ?? ''),
     shortDescription: String(row.short_description ?? ''),
     features: toStringArray(row.features),
-    imageUrl: String(row.image_url ?? ''),
-    galleryImages: toGalleryImages(row.gallery_images),
+    imageUrl: resolveProductImageUrl(id, String(row.image_url ?? '')),
+    galleryImages: toGalleryImages(row.gallery_images, id),
     isFeatured: Boolean(row.is_featured),
     isActive: row.is_active !== false,
     sortOrder: typeof row.sort_order === 'number' ? row.sort_order : 100,
@@ -283,7 +308,7 @@ export async function fetchPublicProducts(): Promise<Product[] | null> {
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: true });
 
-    if (error || !data || data.length === 0) return null;
+    if (error || !data) return null;
     return data.map((row) => mapRowToAdminProduct(row as Record<string, unknown>));
   } catch {
     return null;
@@ -300,7 +325,7 @@ export async function fetchPublicFaqs(): Promise<FaqItem[] | null> {
       .order('sort_order', { ascending: true })
       .order('created_at', { ascending: true });
 
-    if (error || !data || data.length === 0) return null;
+    if (error || !data) return null;
     return data.map((row) => ({
       id: String(row.id),
       question: String(row.question),
@@ -414,58 +439,91 @@ export async function checkAdminDatabaseStatus(): Promise<AdminDatabaseStatus> {
   };
 }
 
-export async function seedInitialDataToDatabase(): Promise<void> {
+export async function seedInitialDataToDatabase(
+  status?: AdminDatabaseStatus,
+): Promise<void> {
   if (!supabase) {
     throw new Error('Supabase belum terhubung.');
   }
 
-  const productRows = defaultProducts.map((item, idx) => ({
-    id: item.id,
-    name: item.name,
-    category: item.category,
-    dimensions: item.dimensions,
-    short_description: item.shortDescription,
-    features: item.features,
-    image_url: item.imageUrl,
-    gallery_images: item.galleryImages ?? [],
-    is_featured: Boolean(item.isFeatured),
-    is_active: true,
-    sort_order: (idx + 1) * 10,
-  }));
+  const shouldSeedProducts = !status || !status.hasProducts;
+  const shouldSeedFaqs = !status || !status.hasFaqs;
+  const shouldSeedSettings = !status || !status.hasSiteSettings;
 
-  const faqRows = defaultFaqItems.map((item, idx) => ({
-    id: item.id,
-    question: item.question,
-    answer: item.answer,
-    sort_order: (idx + 1) * 10,
-    is_active: true,
-  }));
+  const tasks: PromiseLike<void>[] = [];
 
-  const settingsRow = {
-    id: 'main',
-    brand_name: defaultSiteConfig.brandName,
-    brand_navbar_title: defaultSiteConfig.brandNavbarTitle,
-    tagline: defaultSiteConfig.tagline,
-    whatsapp_number: defaultSiteConfig.whatsappNumber,
-    whatsapp_display: defaultSiteConfig.whatsappDisplay,
-    facebook_handle: defaultSiteConfig.facebookHandle,
-    facebook_url: defaultSiteConfig.facebookUrl,
-    instagram_handle: defaultSiteConfig.instagramHandle,
-    instagram_url: defaultSiteConfig.instagramUrl,
-    address: defaultSiteConfig.address,
-    service_area_note: defaultSiteConfig.serviceAreaNote,
-    operating_hours: [...defaultSiteConfig.operatingHours],
-  };
+  if (shouldSeedProducts) {
+    const productRows = defaultProducts.map((item, idx) => ({
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      dimensions: item.dimensions,
+      short_description: item.shortDescription,
+      features: item.features,
+      image_url: item.imageUrl,
+      gallery_images: item.galleryImages ?? [],
+      is_featured: Boolean(item.isFeatured),
+      is_active: true,
+      sort_order: (idx + 1) * 10,
+    }));
 
-  const [pRes, fRes, sRes] = await Promise.all([
-    supabase.from('products').upsert(productRows, { onConflict: 'id' }),
-    supabase.from('faqs').upsert(faqRows, { onConflict: 'id' }),
-    supabase.from('site_settings').upsert(settingsRow, { onConflict: 'id' }),
-  ]);
+    tasks.push(
+      supabase
+        .from('products')
+        .upsert(productRows, { onConflict: 'id' })
+        .then(({ error }) => {
+          if (error) throw new Error(`Gagal mengisi data produk: ${error.message}`);
+        }),
+    );
+  }
 
-  if (pRes.error) throw new Error(`Gagal mengisi data produk: ${pRes.error.message}`);
-  if (fRes.error) throw new Error(`Gagal mengisi data FAQ: ${fRes.error.message}`);
-  if (sRes.error) throw new Error(`Gagal mengisi info usaha: ${sRes.error.message}`);
+  if (shouldSeedFaqs) {
+    const faqRows = defaultFaqItems.map((item, idx) => ({
+      id: item.id,
+      question: item.question,
+      answer: item.answer,
+      sort_order: (idx + 1) * 10,
+      is_active: true,
+    }));
+
+    tasks.push(
+      supabase
+        .from('faqs')
+        .upsert(faqRows, { onConflict: 'id' })
+        .then(({ error }) => {
+          if (error) throw new Error(`Gagal mengisi data FAQ: ${error.message}`);
+        }),
+    );
+  }
+
+  if (shouldSeedSettings) {
+    const settingsRow = {
+      id: 'main',
+      brand_name: defaultSiteConfig.brandName,
+      brand_navbar_title: defaultSiteConfig.brandNavbarTitle,
+      tagline: defaultSiteConfig.tagline,
+      whatsapp_number: defaultSiteConfig.whatsappNumber,
+      whatsapp_display: defaultSiteConfig.whatsappDisplay,
+      facebook_handle: defaultSiteConfig.facebookHandle,
+      facebook_url: defaultSiteConfig.facebookUrl,
+      instagram_handle: defaultSiteConfig.instagramHandle,
+      instagram_url: defaultSiteConfig.instagramUrl,
+      address: defaultSiteConfig.address,
+      service_area_note: defaultSiteConfig.serviceAreaNote,
+      operating_hours: [...defaultSiteConfig.operatingHours],
+    };
+
+    tasks.push(
+      supabase
+        .from('site_settings')
+        .upsert(settingsRow, { onConflict: 'id' })
+        .then(({ error }) => {
+          if (error) throw new Error(`Gagal mengisi info usaha: ${error.message}`);
+        }),
+    );
+  }
+
+  await Promise.all(tasks);
 }
 
 export async function fetchAdminProducts(): Promise<AdminProductRecord[]> {

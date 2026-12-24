@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, RefreshCw, Save } from 'lucide-react';
 import { siteConfig as defaultSiteConfig } from '../../data/siteConfig';
-import { fetchAdminSiteSettings, saveAdminSiteSettings } from '../../lib/supabase';
+import { fetchPublicSiteSettings, saveAdminSiteSettings } from '../../lib/supabase';
 import { normalizeWhatsAppInput } from '../../lib/whatsapp';
 
 export function AdminSettingsTab({ onDataChanged }: { onDataChanged: () => void }) {
@@ -25,7 +25,7 @@ export function AdminSettingsTab({ onDataChanged }: { onDataChanged: () => void 
     setIsLoading(true);
     setErrorMessage(null);
     try {
-      const remote = await fetchAdminSiteSettings();
+      const remote = await fetchPublicSiteSettings();
       const source = remote ?? defaultSiteConfig;
       setWhatsappInput(source.whatsappDisplay);
       setAddress(source.address);

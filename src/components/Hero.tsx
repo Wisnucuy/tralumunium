@@ -181,113 +181,124 @@ export function Hero({ averageRating, totalReviews, isRatingLoading }: HeroProps
               />
 
               <div className="relative rounded-xl bg-white border border-slate-200 p-3 sm:p-4">
-                <div
-                  role="region"
-                  aria-roledescription="carousel"
-                  aria-label="Sampel produk unggulan TR Alumunium"
-                  className="relative overflow-hidden rounded-lg bg-white border border-slate-100 touch-pan-y"
-                  onTouchStart={handleTouchStart}
-                  onTouchEnd={handleTouchEnd}
-                >
-                  <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-md bg-brand-navy text-white text-xs font-bold">
-                    {safeSlideIndex + 1} / {totalSlides}
-                  </span>
+                {totalSlides > 0 && activeSample ? (
+                  <>
+                    <div
+                      role="region"
+                      aria-roledescription="carousel"
+                      aria-label="Sampel produk unggulan TR Alumunium"
+                      className="relative overflow-hidden rounded-lg bg-white border border-slate-100 touch-pan-y"
+                      onTouchStart={handleTouchStart}
+                      onTouchEnd={handleTouchEnd}
+                    >
+                      <span className="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded-md bg-brand-navy text-white text-xs font-bold">
+                        {safeSlideIndex + 1} / {totalSlides}
+                      </span>
 
-                  <div
-                    className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
-                    style={{ transform: `translateX(-${safeSlideIndex * 100}%)` }}
-                  >
-                    {heroSamples.map((sample, index) => (
                       <div
-                        key={sample.id}
-                        className="w-full shrink-0 aspect-[4/3] p-2 sm:p-4 flex items-center justify-center bg-white"
+                        className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+                        style={{ transform: `translateX(-${safeSlideIndex * 100}%)` }}
                       >
-                        <img
-                          src={sample.imageUrl}
-                          alt={`${sample.name} produksi TR Alumunium Rantau Rasau`}
-                          width={800}
-                          height={600}
-                          loading={index === 0 ? 'eager' : 'lazy'}
-                          fetchPriority={index === 0 ? 'high' : undefined}
-                          draggable={false}
-                          className="w-full h-full object-contain select-none"
-                        />
+                        {heroSamples.map((sample, index) => (
+                          <div
+                            key={sample.id}
+                            className="w-full shrink-0 aspect-[4/3] p-2 sm:p-4 flex items-center justify-center bg-white"
+                          >
+                            <img
+                              src={sample.imageUrl}
+                              alt={`${sample.name} produksi TR Alumunium Rantau Rasau`}
+                              width={800}
+                              height={600}
+                              loading={index === 0 ? 'eager' : 'lazy'}
+                              fetchPriority={index === 0 ? 'high' : undefined}
+                              draggable={false}
+                              className="w-full h-full object-contain select-none"
+                            />
+                          </div>
+                        ))}
                       </div>
-                    ))}
+
+                      <button
+                        type="button"
+                        onClick={goToPrev}
+                        aria-label="Sampel lemari sebelumnya"
+                        className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-lg bg-white hover:bg-brand-surface border border-slate-200 text-brand-navy flex items-center justify-center transition-colors"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={goToNext}
+                        aria-label="Sampel lemari berikutnya"
+                        className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-lg bg-white hover:bg-brand-surface border border-slate-200 text-brand-navy flex items-center justify-center transition-colors"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1" aria-label="Pilih sampel lemari">
+                        {heroSamples.map((sample, index) => {
+                          const isCurrent = index === safeSlideIndex;
+                          return (
+                            <button
+                              key={sample.id}
+                              type="button"
+                              onClick={() => setActiveSlide(index)}
+                              aria-label={`Tampilkan sampel ${index + 1}: ${sample.name}`}
+                              aria-current={isCurrent ? 'true' : undefined}
+                              className="min-h-[44px] min-w-[32px] px-1 inline-flex items-center justify-center rounded-md"
+                            >
+                              <span
+                                className={`block h-2 rounded-full transition-all ${
+                                  isCurrent
+                                    ? 'w-7 bg-brand-royalText'
+                                    : 'w-2.5 bg-slate-400 hover:bg-slate-600'
+                                }`}
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsUserPaused((prev) => !prev)}
+                        aria-pressed={isUserPaused}
+                        aria-label={
+                          isUserPaused
+                            ? 'Lanjutkan putar otomatis sampel produk'
+                            : 'Jeda putar otomatis sampel produk'
+                        }
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-slate-200 bg-white hover:bg-brand-surface text-brand-navy text-xs font-bold transition-colors"
+                      >
+                        {isUserPaused ? (
+                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>{isUserPaused ? 'Putar' : 'Jeda'}</span>
+                      </button>
+                    </div>
+
+                    <div className="mt-1.5 bg-brand-surface border border-slate-200 rounded-lg px-4 py-3">
+                      <p className="text-xs font-bold text-brand-royalText">
+                        Model Unggulan • {activeSample.category}
+                      </p>
+                      <p className="mt-0.5 text-sm sm:text-base font-bold text-brand-ink">
+                        {activeSample.name} • Bisa Custom
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <div className="aspect-[4/3] rounded-lg bg-brand-surface border border-slate-100 flex items-center justify-center p-6 text-center">
+                    <p className="text-sm font-medium text-brand-muted">
+                      Katalog produk sedang diperbarui. Hubungi kami lewat WhatsApp untuk melihat
+                      contoh model terbaru.
+                    </p>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={goToPrev}
-                    aria-label="Sampel lemari sebelumnya"
-                    className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-lg bg-white hover:bg-brand-surface border border-slate-200 text-brand-navy flex items-center justify-center transition-colors"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={goToNext}
-                    aria-label="Sampel lemari berikutnya"
-                    className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-lg bg-white hover:bg-brand-surface border border-slate-200 text-brand-navy flex items-center justify-center transition-colors"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1" aria-label="Pilih sampel lemari">
-                    {heroSamples.map((sample, index) => {
-                      const isCurrent = index === safeSlideIndex;
-                      return (
-                        <button
-                          key={sample.id}
-                          type="button"
-                          onClick={() => setActiveSlide(index)}
-                          aria-label={`Tampilkan sampel ${index + 1}: ${sample.name}`}
-                          aria-current={isCurrent ? 'true' : undefined}
-                          className="min-h-[44px] min-w-[32px] px-1 inline-flex items-center justify-center rounded-md"
-                        >
-                          <span
-                            className={`block h-2 rounded-full transition-all ${
-                              isCurrent
-                                ? 'w-7 bg-brand-royalText'
-                                : 'w-2.5 bg-slate-400 hover:bg-slate-600'
-                            }`}
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsUserPaused((prev) => !prev)}
-                    aria-pressed={isUserPaused}
-                    aria-label={
-                      isUserPaused
-                        ? 'Lanjutkan putar otomatis sampel produk'
-                        : 'Jeda putar otomatis sampel produk'
-                    }
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-slate-200 bg-white hover:bg-brand-surface text-brand-navy text-xs font-bold transition-colors"
-                  >
-                    {isUserPaused ? (
-                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                    <span>{isUserPaused ? 'Putar' : 'Jeda'}</span>
-                  </button>
-                </div>
-
-                <div className="mt-1.5 bg-brand-surface border border-slate-200 rounded-lg px-4 py-3">
-                  <p className="text-xs font-bold text-brand-royalText">
-                    Model Unggulan • {activeSample.category}
-                  </p>
-                  <p className="mt-0.5 text-sm sm:text-base font-bold text-brand-ink">
-                    {activeSample.name} • Bisa Custom
-                  </p>
-                </div>
+                )}
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { CheckCircle2, Ruler, X } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
+import { useModalDialog } from '../lib/useModalDialog';
 import { buildProductWhatsAppUrl } from '../lib/whatsapp';
 import type { Product, ProductGalleryImage } from '../types';
 import { WhatsAppIcon } from './BrandIcons';
@@ -10,8 +11,15 @@ interface ProductModalProps {
   onClose: () => void;
 }
 
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+function fallbackToPrimaryImage(
+  event: SyntheticEvent<HTMLImageElement>,
+  fallbackUrl: string,
+): void {
+  const img = event.currentTarget;
+  if (img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.src = fallbackUrl;
+}
 
 export function ProductModal({ product, onClose }: ProductModalProps) {
   const { siteConfig } = useSiteContent();
@@ -23,49 +31,12 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
     setActiveImageIndex(0);
   }, [product?.id]);
 
-  useEffect(() => {
-    if (!product) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-        return;
-      }
-
-      if (event.key === 'Tab' && dialogRef.current) {
-        const focusables = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        );
-        if (focusables.length === 0) return;
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-        previouslyFocused.focus();
-      }
-    };
-  }, [product, onClose]);
+  useModalDialog({
+    isOpen: product !== null,
+    onClose,
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+  });
 
   if (!product) {
     return null;
@@ -117,15 +88,12 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                 </span>
               )}
               <img
+                key={activeImage.url}
                 src={activeImage.url}
                 alt={`${product.name} - ${activeImage.label}`}
                 width={800}
                 height={600}
-                onError={(event) => {
-                  if (event.currentTarget.src !== product.imageUrl) {
-                    event.currentTarget.src = product.imageUrl;
-                  }
-                }}
+                onError={(event) => fallbackToPrimaryImage(event, product.imageUrl)}
                 className="w-full aspect-[4/3] md:aspect-square object-contain rounded-lg bg-white"
               />
             </div>
@@ -151,11 +119,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                         alt={`${product.name} - ${angle.label}`}
                         width={800}
                         height={600}
-                        onError={(event) => {
-                          if (event.currentTarget.src !== product.imageUrl) {
-                            event.currentTarget.src = product.imageUrl;
-                          }
-                        }}
+                        onError={(event) => fallbackToPrimaryImage(event, product.imageUrl)}
                         className="w-full aspect-[4/3] object-contain rounded-md bg-white"
                       />
                       <span className="text-[11px] font-bold leading-tight">{angle.label}</span>

@@ -37,28 +37,6 @@ const ADMIN_TABS: ReadonlyArray<{ id: AdminTab; label: string; icon: typeof Pack
   { id: 'settings', label: 'Kontak & Alamat', icon: PhoneCall },
 ];
 
-const SEEDED_KEYS = {
-  products: 'tr_alumunium_seeded_products_v1',
-  faqs: 'tr_alumunium_seeded_faqs_v1',
-  settings: 'tr_alumunium_seeded_settings_v1',
-} as const;
-
-function wasSeededBefore(key: string): boolean {
-  try {
-    return window.localStorage.getItem(key) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markSeeded(key: string): void {
-  try {
-    window.localStorage.setItem(key, '1');
-  } catch {
-    // Abaikan jika penyimpanan lokal dibatasi
-  }
-}
-
 export default function AdminPage() {
   const { refreshContent } = useSiteContent();
 
@@ -125,23 +103,9 @@ export default function AdminPage() {
       let status = await checkAdminDatabaseStatus();
       if (status.schemaReady) {
         const allEmpty = !status.hasProducts && !status.hasFaqs && !status.hasSiteSettings;
-        const seedProducts = !status.hasProducts && (allEmpty || !wasSeededBefore(SEEDED_KEYS.products));
-        const seedFaqs = !status.hasFaqs && (allEmpty || !wasSeededBefore(SEEDED_KEYS.faqs));
-        const seedSettings =
-          !status.hasSiteSettings && (allEmpty || !wasSeededBefore(SEEDED_KEYS.settings));
-
-        if (seedProducts || seedFaqs || seedSettings) {
+        if (allEmpty) {
           try {
-            await seedInitialDataToDatabase({
-              schemaReady: true,
-              hasProducts: !seedProducts,
-              hasFaqs: !seedFaqs,
-              hasSiteSettings: !seedSettings,
-              missingTablesMessage: null,
-            });
-            if (seedProducts) markSeeded(SEEDED_KEYS.products);
-            if (seedFaqs) markSeeded(SEEDED_KEYS.faqs);
-            if (seedSettings) markSeeded(SEEDED_KEYS.settings);
+            await seedInitialDataToDatabase(status);
             status = await checkAdminDatabaseStatus();
             void refreshContent();
           } catch (err) {

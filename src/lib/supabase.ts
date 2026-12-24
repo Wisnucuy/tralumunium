@@ -704,10 +704,6 @@ export async function deleteAdminFaq(id: string): Promise<void> {
   }
 }
 
-export async function fetchAdminSiteSettings(): Promise<SiteConfig | null> {
-  return fetchPublicSiteSettings();
-}
-
 export async function saveAdminSiteSettings(config: SiteConfig): Promise<SiteConfig> {
   if (!supabase) throw new Error('Supabase belum terhubung.');
 

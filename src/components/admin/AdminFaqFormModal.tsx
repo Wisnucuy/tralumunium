@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, Loader2, Save, X } from 'lucide-react';
+import { useModalDialog } from '../../lib/useModalDialog';
 import type { AdminFaqRecord } from '../../types';
 
 interface AdminFaqFormModalProps {
@@ -9,9 +10,6 @@ interface AdminFaqFormModalProps {
   onSave: (faq: AdminFaqRecord) => Promise<void>;
   onClose: () => void;
 }
-
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function AdminFaqFormModal({
   isOpen,
@@ -47,49 +45,13 @@ export function AdminFaqFormModal({
     setErrorMessage(null);
   }, [isOpen, editingFaq, defaultSortOrder]);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    questionInputRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !isSaving) {
-        onClose();
-        return;
-      }
-
-      if (event.key === 'Tab' && dialogRef.current) {
-        const focusables = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        );
-        if (focusables.length === 0) return;
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-        previouslyFocused.focus();
-      }
-    };
-  }, [isOpen, isSaving, onClose]);
+  useModalDialog({
+    isOpen,
+    onClose,
+    dialogRef,
+    initialFocusRef: questionInputRef,
+    canClose: !isSaving,
+  });
 
   if (!isOpen) return null;
 

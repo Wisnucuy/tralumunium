@@ -206,6 +206,7 @@ function mapRowToSiteConfig(row: Record<string, unknown>): SiteConfig {
     instagramHandle: String(row.instagram_handle || defaultSiteConfig.instagramHandle),
     instagramUrl: String(row.instagram_url || defaultSiteConfig.instagramUrl),
     address: String(row.address || defaultSiteConfig.address),
+    googleMapsUrl: String(row.google_maps_url || defaultSiteConfig.googleMapsUrl),
     serviceAreaNote: String(row.service_area_note || defaultSiteConfig.serviceAreaNote),
     operatingHours: hours.length > 0 ? hours : defaultSiteConfig.operatingHours,
     copyrightYear: defaultSiteConfig.copyrightYear,

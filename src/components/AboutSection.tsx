@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Clock, Copy, MapPin, ShieldCheck } from 'lucide-react';
+import { Check, Clock, Copy, ExternalLink, MapPin, ShieldCheck } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { buildGeneralConsultationWhatsAppUrl } from '../lib/whatsapp';
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons';
@@ -100,24 +100,37 @@ export function AboutSection() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleCopyAddress}
-                  aria-live="polite"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 rounded-lg border border-slate-300 bg-brand-surface hover:bg-slate-100 text-brand-navy font-bold text-sm transition-colors"
-                >
-                  {isCopied ? (
-                    <>
-                      <Check className="w-4 h-4 text-brand-whatsapp" aria-hidden="true" />
-                      <span className="text-brand-whatsapp">Alamat Disalin!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" aria-hidden="true" />
-                      <span>Salin Alamat</span>
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
+                  <a
+                    href={siteConfig.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 rounded-lg bg-brand-navy hover:bg-brand-royalText active:brightness-90 text-white font-bold text-sm transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Buka di Google Maps</span>
+                    <span className="sr-only"> (membuka tab baru)</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyAddress}
+                    aria-live="polite"
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-4 rounded-lg border border-slate-300 bg-brand-surface hover:bg-slate-100 active:bg-slate-200 text-brand-navy font-bold text-sm transition-colors"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-4 h-4 text-brand-whatsapp" aria-hidden="true" />
+                        <span className="text-brand-whatsapp">Alamat Disalin!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" aria-hidden="true" />
+                        <span>Salin Alamat</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="rounded-lg bg-white border border-slate-200 p-4 sm:p-5">

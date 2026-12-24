@@ -9,6 +9,7 @@ export const siteConfig = {
   instagramHandle: '@tr_alumunium',
   instagramUrl: 'https://instagram.com/tr_alumunium',
   address: 'SK 11 Harapan Makmur, Rantau Rasau',
+  googleMapsUrl: 'https://maps.app.goo.gl/y4J1WfPWsRtYiG9i8',
   serviceAreaNote: 'Pengiriman langsung ke area Rantau Rasau dan sekitarnya.',
   operatingHours: [
     'Buka setiap hari (Senin - Minggu): 08.00 - 17.00 WIB',

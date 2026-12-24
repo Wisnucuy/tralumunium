@@ -16,6 +16,7 @@ export interface SiteConfig {
   instagramHandle: string;
   instagramUrl: string;
   address: string;
+  googleMapsUrl: string;
   serviceAreaNote: string;
   operatingHours: readonly string[];
   copyrightYear: number;

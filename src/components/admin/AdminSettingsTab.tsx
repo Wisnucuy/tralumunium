@@ -92,6 +92,7 @@ export function AdminSettingsTab({ onDataChanged }: { onDataChanged: () => void 
         instagramHandle: cleanIgHandle === '@' ? defaultSiteConfig.instagramHandle : cleanIgHandle,
         instagramUrl: instagramUrl.trim() || defaultSiteConfig.instagramUrl,
         address: address.trim(),
+        googleMapsUrl: defaultSiteConfig.googleMapsUrl,
         serviceAreaNote: serviceAreaNote.trim() || defaultSiteConfig.serviceAreaNote,
         operatingHours: parsedHours,
         copyrightYear: defaultSiteConfig.copyrightYear,
